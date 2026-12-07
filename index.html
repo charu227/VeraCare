@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VeraCare</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="toast"></div>
+<div id="spinner"><div class="spin"></div></div>
+
+<header id="main-header" class="hidden">
+  <div class="container hdr">
+    <div class="logo"><i class="fas fa-hospital"></i> VeraCare</div>
+    <nav><ul>
+      <li class="user-profile">
+        <div class="profile-circle" id="hdr-initial">U</div>
+        <div><div id="hdr-name" style="font-weight:600">User</div><div id="hdr-role" style="font-size:.82rem;color:var(--gray)">Role</div></div>
+      </li>
+      <li><button class="btn btn-outline btn-sm" id="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+
+<!-- LANDING PAGE -->
+<section id="page-landing">
+
+  <!-- Sticky Nav -->
+  <header class="land-header" id="land-header">
+    <div class="container land-hdr-inner">
+      <div class="logo"><i class="fas fa-hospital"></i> VeraCare</div>
+      <nav class="land-nav">
+        <button class="btn btn-ghost btn-sm" id="land-login-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+        <button class="btn btn-white btn-sm" id="land-signup-btn"><i class="fas fa-user-plus"></i> Sign Up</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="land-hero">
+    <div class="container" style="width:100%">
+      <div class="land-hero-content">
+        <div class="land-badge"><i class="fas fa-shield-alt"></i> Trusted by 50,000+ Patients Across India</div>
+        <h1>Smarter Healthcare,<br><span>Closer to You</span></h1>
+        <p>Access verified hospitals, book specialist appointments, consult via live chat, and manage your complete health journey — all from one secure, seamless platform.</p>
+        <div class="land-hero-btns">
+          <button class="btn btn-primary" id="land-hero-getstarted" style="padding:14px 32px;font-size:1rem"><i class="fas fa-arrow-right"></i> Get Started — It's Free</button>
+          <button class="btn btn-ghost" id="land-hero-login" style="padding:14px 28px;font-size:1rem"><i class="fas fa-sign-in-alt"></i> Log In</button>
+        </div>
+        <div class="land-hero-stats">
+          <div class="land-stat"><div class="land-stat-num">500+</div><div class="land-stat-lbl">Verified Hospitals</div></div>
+          <div class="land-stat"><div class="land-stat-num">50K+</div><div class="land-stat-lbl">Patients Served</div></div>
+          <div class="land-stat"><div class="land-stat-num">98%</div><div class="land-stat-lbl">Satisfaction Rate</div></div>
+          <div class="land-stat"><div class="land-stat-num">24/7</div><div class="land-stat-lbl">Support Available</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Decorative visual -->
+    <div class="land-hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="240" cy="240" r="220" fill="#dbeafe" opacity=".5"/>
+        <circle cx="240" cy="240" r="160" fill="#bfdbfe" opacity=".4"/>
+        <circle cx="240" cy="240" r="100" fill="#93c5fd" opacity=".3"/>
+        <!-- Cross symbol -->
+        <rect x="210" y="140" width="60" height="200" rx="12" fill="#2563eb" opacity=".18"/>
+        <rect x="140" y="210" width="200" height="60" rx="12" fill="#2563eb" opacity=".18"/>
+        <!-- Floating card 1 -->
+        <rect x="300" y="100" width="140" height="70" rx="14" fill="#fff" opacity=".9"/>
+        <rect x="318" y="118" width="28" height="28" rx="8" fill="#dbeafe"/>
+        <rect x="355" y="122" width="70" height="8" rx="4" fill="#93c5fd"/>
+        <rect x="355" y="136" width="50" height="6" rx="3" fill="#bfdbfe"/>
+        <!-- Floating card 2 -->
+        <rect x="40" y="260" width="150" height="72" rx="14" fill="#fff" opacity=".9"/>
+        <rect x="58" y="278" width="28" height="28" rx="8" fill="#d1fae5"/>
+        <rect x="96" y="282" width="74" height="8" rx="4" fill="#6ee7b7"/>
+        <rect x="96" y="296" width="54" height="6" rx="3" fill="#a7f3d0"/>
+        <!-- Floating card 3 -->
+        <rect x="310" y="310" width="130" height="68" rx="14" fill="#fff" opacity=".9"/>
+        <rect x="328" y="327" width="28" height="28" rx="8" fill="#fef3c7"/>
+        <rect x="366" y="331" width="60" height="8" rx="4" fill="#fcd34d"/>
+        <rect x="366" y="345" width="44" height="6" rx="3" fill="#fde68a"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- FEATURES — dual audience tabs -->
+  <section class="land-section land-section-alt">
+    <div class="container">
+      <div class="land-section-title">
+        <h2>One Platform. Two Powerful Portals.</h2>
+        <p>VeraCare is built for both sides of healthcare — patients who need care, and hospitals that provide it.</p>
+      </div>
+
+      <!-- Audience toggle -->
+      <div style="display:flex;justify-content:center;margin-bottom:44px">
+        <div style="display:inline-flex;background:#f1f5f9;border-radius:12px;padding:5px;gap:4px">
+          <button id="feat-tab-patient" onclick="switchFeatureTab('patient')" style="padding:10px 28px;border-radius:8px;border:none;font-weight:700;font-size:.95rem;cursor:pointer;background:var(--primary);color:#fff;transition:all .25s">🧑‍⚕️ For Patients</button>
+          <button id="feat-tab-hospital" onclick="switchFeatureTab('hospital')" style="padding:10px 28px;border-radius:8px;border:none;font-weight:700;font-size:.95rem;cursor:pointer;background:transparent;color:var(--gray);transition:all .25s">🏥 For Hospitals</button>
+        </div>
+      </div>
+
+      <!-- Patient features -->
+      <div id="feat-patient" class="land-features">
+        <div class="land-feature-card">
+          <div class="land-feature-icon"><i class="fas fa-hospital"></i></div>
+          <h3>Discover Verified Hospitals</h3>
+          <p>Browse 500+ verified hospitals with real ratings, patient reviews, speciality details, and contact info — all in one place.</p>
+        </div>
+        <div class="land-feature-card" style="border-top-color:var(--secondary)">
+          <div class="land-feature-icon" style="background:linear-gradient(135deg,#059669,#10b981)"><i class="fas fa-calendar-check"></i></div>
+          <h3>Instant Appointment Booking</h3>
+          <p>Book OPD slots in seconds. View real-time availability, pick a time that suits you, and get instant confirmation.</p>
+        </div>
+        <div class="land-feature-card" style="border-top-color:#8b5cf6">
+          <div class="land-feature-icon" style="background:linear-gradient(135deg,#7c3aed,#8b5cf6)"><i class="fas fa-comments"></i></div>
+          <h3>Live Hospital Chat</h3>
+          <p>Ask pre-visit questions directly to hospital teams. Get clarity on procedures, costs, and timings before you arrive.</p>
+        </div>
+        <div class="land-feature-card" style="border-top-color:var(--warning)">
+          <div class="land-feature-icon" style="background:linear-gradient(135deg,#d97706,#f59e0b)"><i class="fas fa-pills"></i></div>
+          <h3>Medicine Ordering</h3>
+          <p>Upload your prescription and order medicines online. Delivered from verified pharmacies to your doorstep.</p>
+        </div>
+        <div class="land-feature-card" style="border-top-color:var(--danger)">
+          <div class="land-feature-icon" style="background:linear-gradient(135deg,#dc2626,#ef4444)"><i class="fas fa-map-marker-alt"></i></div>
+          <h3>Built-in Hospital Locator</h3>
+          <p>Find hospitals near you on an integrated map. One tap to get directions straight to any facility.</p>
+        </div>
+        <div class="land-feature-card" style="border-top-color:#0ea5e9">
+          <div class="land-feature-icon" style="background:linear-gradient(135deg,#0284c7,#0ea5e9)"><i class="fas fa-user-shield"></i></div>
+          <h3>Private & Secure Records</h3>
+          <p>Your health data is fully encrypted and never shared. Manage your medical history with complete peace of mind.</p>
+        </div>
+      </div>
+
+      <!-- Hospital features -->
+      <div id="feat-hospital" class="land-features" style="display:none">
+        <div class="land-feature-card" style="border-top-color:var(--secondary)">
+          <div class="land-feature-icon" style="background:linear-gradient(135deg,#059669,#10b981)"><i class="fas fa-clipboard-check"></i></div>
+          <h3>Easy Hospital Registration</h3>
+          <p>Register your hospital in minutes. Submit your details, specialities, and contact information to get listed on the platform.</p>
+        </div>
+        <div class="land-feature-card" style="border-top-color:var(--primary)">
+          <div class="land-feature-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Official Verification Badge</h3>
+          <p>Go through our streamlined verification process and earn the VeraCare Verified badge — building instant patient trust.</p>
+        </div>
+        <div class="land-feature-card" style="border-top-color:#8b5cf6">
+          <div class="land-feature-icon" style="background:linear-gradient(135deg,#7c3aed,#8b5cf6)"><i class="fas fa-reply-all"></i></div>
+          <h3>Manage Patient Queries</h3>
+          <p>Receive and respond to patient questions through a dedicated inbox. Reduce phone calls and improve communication efficiency.</p>
+        </div>
+        <div class="land-feature-card" style="border-top-color:var(--warning)">
+          <div class="land-feature-icon" style="background:linear-gradient(135deg,#d97706,#f59e0b)"><i class="fas fa-calendar-alt"></i></div>
+          <h3>Appointment Dashboard</h3>
+          <p>View and manage all incoming appointments in one organised dashboard. Set availability, block dates, and stay in control.</p>
+        </div>
+        <div class="land-feature-card" style="border-top-color:var(--danger)">
+          <div class="land-feature-icon" style="background:linear-gradient(135deg,#dc2626,#ef4444)"><i class="fas fa-star"></i></div>
+          <h3>Ratings & Visibility</h3>
+          <p>Authentic patient reviews boost your hospital's credibility. Get discovered by thousands of patients actively searching for care.</p>
+        </div>
+        <div class="land-feature-card" style="border-top-color:#0ea5e9">
+          <div class="land-feature-icon" style="background:linear-gradient(135deg,#0284c7,#0ea5e9)"><i class="fas fa-user-edit"></i></div>
+          <h3>Live Profile Management</h3>
+          <p>Update your hospital profile, specialities, hours, and contact info at any time. Always keep your listing accurate and current.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS — dual audience -->
+  <section class="land-section" style="background:#f8fafc">
+    <div class="container">
+      <div class="land-section-title">
+        <h2>How VeraCare Works</h2>
+        <p>Simple, fast, and designed for everyone — whether you're seeking care or providing it.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;flex-wrap:wrap" class="land-how-dual">
+
+        <!-- Patient journey -->
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:28px">
+            <div style="width:40px;height:40px;background:#dbeafe;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem">🧑‍⚕️</div>
+            <h3 style="font-size:1.15rem;font-weight:700;color:var(--dark)">For Patients</h3>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <div style="display:flex;gap:16px;align-items:flex-start">
+              <div style="width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div>
+              <div><strong style="color:var(--dark)">Create a Free Account</strong><p style="color:var(--gray);font-size:.88rem;margin-top:3px">Sign up as a patient in under a minute. No paperwork, no hassle.</p></div>
+            </div>
+            <div style="display:flex;gap:16px;align-items:flex-start">
+              <div style="width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>
+              <div><strong style="color:var(--dark)">Find the Right Hospital</strong><p style="color:var(--gray);font-size:.88rem;margin-top:3px">Search by speciality, city, or name. Read reviews and compare hospitals.</p></div>
+            </div>
+            <div style="display:flex;gap:16px;align-items:flex-start">
+              <div style="width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div>
+              <div><strong style="color:var(--dark)">Book & Chat</strong><p style="color:var(--gray);font-size:.88rem;margin-top:3px">Book your appointment slot and message the hospital with any pre-visit questions.</p></div>
+            </div>
+            <div style="display:flex;gap:16px;align-items:flex-start">
+              <div style="width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0">4</div>
+              <div><strong style="color:var(--dark)">Get the Care You Need</strong><p style="color:var(--gray);font-size:.88rem;margin-top:3px">Arrive prepared and confident. Your health journey, fully organized.</p></div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" style="margin-top:28px" onclick="document.getElementById('land-hero-getstarted').click()"><i class="fas fa-user-plus"></i> Sign Up as Patient</button>
+        </div>
+
+        <!-- Hospital journey -->
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:28px">
+            <div style="width:40px;height:40px;background:#d1fae5;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem">🏥</div>
+            <h3 style="font-size:1.15rem;font-weight:700;color:var(--dark)">For Hospitals</h3>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <div style="display:flex;gap:16px;align-items:flex-start">
+              <div style="width:34px;height:34px;border-radius:50%;background:var(--secondary);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div>
+              <div><strong style="color:var(--dark)">Register Your Hospital</strong><p style="color:var(--gray);font-size:.88rem;margin-top:3px">Sign up with your hospital name, address, specialities, and contact details.</p></div>
+            </div>
+            <div style="display:flex;gap:16px;align-items:flex-start">
+              <div style="width:34px;height:34px;border-radius:50%;background:var(--secondary);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>
+              <div><strong style="color:var(--dark)">Complete Verification</strong><p style="color:var(--gray);font-size:.88rem;margin-top:3px">Submit your details for review and receive the official VeraCare Verified badge.</p></div>
+            </div>
+            <div style="display:flex;gap:16px;align-items:flex-start">
+              <div style="width:34px;height:34px;border-radius:50%;background:var(--secondary);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div>
+              <div><strong style="color:var(--dark)">Receive & Manage Appointments</strong><p style="color:var(--gray);font-size:.88rem;margin-top:3px">Patients book slots directly. Manage all appointments from your hospital dashboard.</p></div>
+            </div>
+            <div style="display:flex;gap:16px;align-items:flex-start">
+              <div style="width:34px;height:34px;border-radius:50%;background:var(--secondary);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0">4</div>
+              <div><strong style="color:var(--dark)">Respond to Patient Queries</strong><p style="color:var(--gray);font-size:.88rem;margin-top:3px">Handle patient questions through a live chat interface — all in one organised portal.</p></div>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm" style="margin-top:28px" onclick="document.getElementById('land-cta-hospital').click()"><i class="fas fa-hospital"></i> Register Your Hospital</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALTIES -->
+  <section class="land-section land-section-alt">
+    <div class="container">
+      <div class="land-section-title">
+        <h2>Specialties We Cover</h2>
+        <p>Patients find care and hospitals get listed across all major medical disciplines.</p>
+      </div>
+      <div class="land-specialties">
+        <span class="land-spec-chip"><i class="fas fa-heart"></i> Cardiology</span>
+        <span class="land-spec-chip"><i class="fas fa-brain"></i> Neurology</span>
+        <span class="land-spec-chip"><i class="fas fa-bone"></i> Orthopedics</span>
+        <span class="land-spec-chip"><i class="fas fa-ribbon"></i> Oncology</span>
+        <span class="land-spec-chip"><i class="fas fa-baby"></i> Pediatrics</span>
+        <span class="land-spec-chip"><i class="fas fa-eye"></i> Ophthalmology</span>
+        <span class="land-spec-chip"><i class="fas fa-tooth"></i> Dentistry</span>
+        <span class="land-spec-chip"><i class="fas fa-procedures"></i> General Surgery</span>
+        <span class="land-spec-chip"><i class="fas fa-female"></i> Gynecology</span>
+        <span class="land-spec-chip"><i class="fas fa-lungs"></i> Pulmonology</span>
+        <span class="land-spec-chip"><i class="fas fa-microscope"></i> Pathology</span>
+        <span class="land-spec-chip"><i class="fas fa-allergies"></i> Dermatology</span>
+        <span class="land-spec-chip"><i class="fas fa-kidneys"></i> Nephrology</span>
+        <span class="land-spec-chip"><i class="fas fa-dna"></i> Genetics</span>
+        <span class="land-spec-chip"><i class="fas fa-ambulance"></i> Emergency Care</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS — mixed patient + hospital -->
+  <section class="land-section" style="background:#f8fafc">
+    <div class="container">
+      <div class="land-section-title">
+        <h2>Trusted by Patients & Hospitals Alike</h2>
+        <p>Real experiences from the people who use VeraCare every day — on both sides of care.</p>
+      </div>
+      <div class="land-testimonials">
+        <div class="land-testi">
+          <div class="land-testi-stars">★★★★★</div>
+          <p class="land-testi-text">"VeraCare made finding a cardiologist incredibly easy. I booked my appointment in under 5 minutes and got all my queries answered before visiting. Absolutely brilliant."</p>
+          <div class="land-testi-author">
+            <div class="land-testi-avatar">R</div>
+            <div><div class="land-testi-name">Ravi Sharma</div><div class="land-testi-role">Patient · Delhi</div></div>
+          </div>
+        </div>
+        <div class="land-testi" style="border-left:4px solid var(--secondary)">
+          <div class="land-testi-stars">★★★★★</div>
+          <p class="land-testi-text">"Registering our hospital on VeraCare was seamless. The verification process was transparent, and within days we started receiving appointment bookings from new patients."</p>
+          <div class="land-testi-author">
+            <div class="land-testi-avatar" style="background:var(--secondary)">A</div>
+            <div><div class="land-testi-name">Dr. Arjun Malhotra</div><div class="land-testi-role">Hospital Director · Fortis, Gurugram</div></div>
+          </div>
+        </div>
+        <div class="land-testi">
+          <div class="land-testi-stars">★★★★★</div>
+          <p class="land-testi-text">"Managing patient queries used to be chaotic — calls, WhatsApp, emails everywhere. The VeraCare portal centralised everything. Our front desk team loves it."</p>
+          <div class="land-testi-author">
+            <div class="land-testi-avatar" style="background:#7c3aed">S</div>
+            <div><div class="land-testi-name">Sunita Rao</div><div class="land-testi-role">Admin Manager · Sahyadri Hospital, Pune</div></div>
+          </div>
+        </div>
+        <div class="land-testi">
+          <div class="land-testi-stars">★★★★★</div>
+          <p class="land-testi-text">"As someone managing my mother's healthcare from another city, VeraCare has been a lifesaver. I can book appointments and chat with hospitals without being there physically."</p>
+          <div class="land-testi-author">
+            <div class="land-testi-avatar" style="background:#059669">P</div>
+            <div><div class="land-testi-name">Priya Mehta</div><div class="land-testi-role">Patient · Pune</div></div>
+          </div>
+        </div>
+        <div class="land-testi" style="border-left:4px solid var(--secondary)">
+          <div class="land-testi-stars">★★★★☆</div>
+          <p class="land-testi-text">"The verification badge has genuinely improved patient trust in our facility. New patients specifically mention finding us through VeraCare. The dashboard is clean and easy to use."</p>
+          <div class="land-testi-author">
+            <div class="land-testi-avatar" style="background:var(--warning)">D</div>
+            <div><div class="land-testi-name">Dr. Anand Joshi</div><div class="land-testi-role">Hospital Admin · Ruby Hall Clinic, Pune</div></div>
+          </div>
+        </div>
+        <div class="land-testi">
+          <div class="land-testi-stars">★★★★★</div>
+          <p class="land-testi-text">"I needed a specialist urgently. VeraCare showed me verified hospitals nearby, let me read reviews, and I had an appointment confirmed within 10 minutes. Incredible service."</p>
+          <div class="land-testi-author">
+            <div class="land-testi-avatar" style="background:var(--danger)">K</div>
+            <div><div class="land-testi-name">Karan Jain</div><div class="land-testi-role">Patient · Mumbai</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA — dual -->
+  <section class="land-cta">
+    <div class="container">
+      <h2>The Right Platform for Both Sides of Healthcare</h2>
+      <p>Whether you're a patient seeking the best care or a hospital looking to reach more patients — VeraCare is built for you.</p>
+      <div class="land-cta-btns">
+        <button class="btn btn-white" id="land-cta-patient"><i class="fas fa-user-injured"></i> Get Started as Patient</button>
+        <button class="btn btn-ghost" id="land-cta-hospital"><i class="fas fa-hospital"></i> Register Your Hospital</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="land-footer">
+    <div class="container">
+      <div class="land-footer-grid">
+        <div class="land-footer-brand">
+          <div class="logo"><i class="fas fa-hospital"></i> VeraCare</div>
+          <p>India's trusted healthcare platform connecting patients with verified hospitals for a seamless, secure medical experience.</p>
+        </div>
+        <div class="land-footer-col">
+          <h4>For Patients</h4>
+          <ul>
+            <li><a href="#">Find Hospitals</a></li>
+            <li><a href="#">Book Appointment</a></li>
+            <li><a href="#">Order Medicine</a></li>
+            <li><a href="#">Ask a Query</a></li>
+          </ul>
+        </div>
+        <div class="land-footer-col">
+          <h4>For Hospitals</h4>
+          <ul>
+            <li><a href="#">Register Hospital</a></li>
+            <li><a href="#">Manage Appointments</a></li>
+            <li><a href="#">Patient Queries</a></li>
+            <li><a href="#">Verification</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="land-footer-bottom">
+        <span>© 2025 VeraCare. All rights reserved.</span>
+        <span style="display:flex;gap:16px"><a href="#" style="color:#94a3b8;text-decoration:none">Privacy Policy</a><a href="#" style="color:#94a3b8;text-decoration:none">Terms of Service</a></span>
+      </div>
+    </div>
+  </footer>
+
+</section>
+
+<!-- AUTH -->
+<section id="page-auth">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div style="margin-bottom:16px">
+        <button id="btn-back-landing" style="background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--gray);font-size:.88rem;font-weight:600;padding:0;transition:color .2s" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--gray)'">
+          <i class="fas fa-arrow-left"></i> Back to Home
+        </button>
+      </div>
+      <div style="text-align:center;margin-bottom:22px">
+        <div class="logo" style="justify-content:center;font-size:2rem"><i class="fas fa-hospital"></i> VeraCare</div>
+        <p style="color:var(--gray);margin-top:6px">Healthcare made simple</p>
+      </div>
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tab-login">Login</div>
+        <div class="auth-tab" id="tab-signup">Sign Up</div>
+      </div>
+      <form class="auth-form active" id="form-login">
+        <div class="form-group"><label>I am a</label>
+          <select id="login-role" class="form-control" required>
+            <option value="">Select role</option><option value="patient">Patient</option>
+            <option value="hospital">Hospital</option>
+            <option value="doctor">Doctor</option>
+          </select>
+        </div>
+        <div class="form-group" id="login-email-wrap"><label>Email Address</label><input type="email" id="login-email" class="form-control" placeholder="Enter your email"></div>
+        <div class="form-group hidden" id="login-doctor-id-wrap"><label>Doctor ID</label><input type="text" id="login-doctor-id" class="form-control" placeholder="Doctor ID given by your hospital"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="login-password" class="form-control" placeholder="Enter your password" required></div>
+        <small id="login-doctor-hint" class="hidden" style="color:var(--gray);display:block;margin-top:-14px;margin-bottom:16px"><i class="fas fa-info-circle"></i> Use the Doctor ID & password your hospital gave you.</small>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px"><i class="fas fa-sign-in-alt"></i> Login</button>
+      </form>
+      <form class="auth-form" id="form-signup">
+        <div class="form-group"><label>Full Name</label><input type="text" id="su-name" class="form-control" placeholder="Your full name" required></div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="su-email" class="form-control" placeholder="Your email" required></div>
+        <div class="form-group"><label>Password <small style="color:var(--gray)">(min 6 chars)</small></label><input type="password" id="su-password" class="form-control" placeholder="Create password" required></div>
+        <div class="form-group"><label>I am registering as</label>
+          <select id="su-role" class="form-control" required>
+            <option value="">Select role</option><option value="patient">Patient</option><option value="hospital">Hospital</option>
+          </select>
+        </div>
+        <div id="su-hosp-fields" class="hidden">
+          <div class="form-group"><label>Hospital Name</label><input type="text" id="su-hname" class="form-control" placeholder="Hospital name"></div>
+          <div class="form-group"><label>Address</label><input type="text" id="su-haddr" class="form-control" placeholder="Hospital address"></div>
+          <div class="form-group"><label>Specialties</label><input type="text" id="su-hspec" class="form-control" placeholder="e.g. Cardiology, Pediatrics"></div>
+          <div class="form-group"><label>Contact Number</label><input type="text" id="su-hphone" class="form-control" placeholder="Contact number"></div>
+          <div class="form-group"><label>Operating Hours</label><input type="text" id="su-hhours" class="form-control" placeholder="e.g. 24/7 or Mon-Fri 9AM-6PM"></div>
+          <div class="form-group">
+            <label>GST Number <span style="color:var(--gray);font-weight:400">(optional)</span></label>
+            <input type="text" id="su-hgst" class="form-control" placeholder="e.g. 22AAAAA0000A1Z5" maxlength="15" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()">
+            <small style="color:var(--gray);font-size:.78rem;margin-top:4px;display:block"><i class="fas fa-info-circle"></i> 15-character GST Identification Number issued to your hospital</small>
+          </div>
+          <div class="form-group">
+            <label>Clinical Establishment Reg. No. <span style="color:var(--danger)">*</span></label>
+            <input type="text" id="su-hreg" class="form-control" placeholder="e.g. DL/CE/2023/001234">
+            <small style="color:var(--gray);font-size:.78rem;margin-top:4px;display:block"><i class="fas fa-info-circle"></i> Registration number under the Clinical Establishments Act</small>
+          </div>
+        </div>
+        <div id="su-pat-fields" class="hidden">
+          <div class="form-group"><label>Phone Number</label><input type="tel" id="su-pphone" class="form-control" placeholder="Your phone number"></div>
+        </div>
+        <button type="submit" class="btn btn-secondary" style="width:100%;margin-top:10px"><i class="fas fa-user-plus"></i> Create Account</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- HOSPITAL DASHBOARD -->
+<section id="page-hospital" class="hidden">
+  <div class="container dash-wrap">
+
+    <div id="h-dashboard" class="dash-content active">
+      <div class="page-hdr">
+        <div>
+          <h1 id="hd-greet">Hospital Dashboard</h1>
+          <p id="hd-sub" style="color:var(--gray);margin-top:4px"></p>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btn-refresh-hdash"><i class="fas fa-sync-alt"></i> Refresh</button>
+      </div>
+      <div id="hd-alerts"></div>
+      <div id="hd-kpis" class="hd-kpis"></div>
+
+      <div class="hd-grid2">
+        <div class="card">
+          <div class="hd-card-h"><h3><i class="fas fa-chart-column" style="color:var(--primary)"></i> Appointments · 3 days back to 3 days ahead</h3></div>
+          <div id="hd-trend"></div>
+        </div>
+        <div class="card">
+          <div class="hd-card-h"><h3><i class="fas fa-user-md" style="color:#7c3aed"></i> Doctors on duty</h3><button type="button" class="rx-chip" data-go="h-doctors">Manage</button></div>
+          <div id="hd-doctors"></div>
+        </div>
+      </div>
+
+      <div class="hd-grid2">
+        <div class="card">
+          <div class="hd-card-h"><h3><i class="fas fa-calendar-day" style="color:#2563eb"></i> Today's schedule</h3><button type="button" class="rx-chip" data-go="h-appointments">All appointments</button></div>
+          <div id="hd-today"></div>
+        </div>
+        <div class="card">
+          <div class="hd-card-h"><h3><i class="fas fa-user-clock" style="color:#f59e0b"></i> Awaiting confirmation</h3></div>
+          <div id="hd-pending"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="h-verification" class="dash-content">
+      <div class="page-hdr">
+        <h1>Hospital Verification</h1>
+        <span id="h-verify-badge" class="status pending" style="display:none"><i class="fas fa-clock"></i> Pending</span>
+      </div>
+
+      <div class="card" style="max-width:780px">
+        <div id="verify-status-card" style="margin-bottom:22px"></div>
+        <h3 style="margin-bottom:20px">Your Hospital Details</h3>
+        <form id="form-hdetails">
+          <div class="form-group"><label>Hospital Name</label><input type="text" id="hd-name" class="form-control"></div>
+          <div class="form-group"><label>Address</label><input type="text" id="hd-addr" class="form-control"></div>
+          <div class="form-group"><label>Contact Number</label><input type="text" id="hd-phone" class="form-control"></div>
+          <div class="form-group"><label>Email</label><input type="email" id="hd-email" class="form-control"></div>
+          <div class="form-group"><label>Specialties</label><input type="text" id="hd-spec" class="form-control" placeholder="e.g. Cardiology, Pediatrics"></div>
+          <div class="form-group"><label>Operating Hours</label><input type="text" id="hd-hours" class="form-control"></div>
+
+          <!-- Government ID Fields -->
+          <div style="background:#f8fafc;border-radius:10px;padding:16px 18px;margin-bottom:20px;border:1.5px solid var(--gray-light)">
+            <div style="font-size:.82rem;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px;display:flex;align-items:center;gap:6px">
+              <i class="fas fa-id-card" style="color:var(--primary)"></i> Government Registration Details
+            </div>
+            <div class="form-group" style="margin-bottom:14px">
+              <label>GST Number <span style="color:var(--gray);font-weight:400">(optional)</span></label>
+              <input type="text" id="hd-gst" class="form-control" placeholder="e.g. 22AAAAA0000A1Z5" maxlength="15" style="text-transform:uppercase;font-family:monospace;letter-spacing:1px" oninput="this.value=this.value.toUpperCase();validateGST(this)">
+              <div id="gst-feedback" style="font-size:.8rem;margin-top:5px;display:none"></div>
+              <small style="color:var(--gray);font-size:.78rem;margin-top:4px;display:block">15-character GST Identification Number of your hospital</small>
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label>Clinical Establishment Reg. No. <span style="color:var(--danger)">*</span></label>
+              <input type="text" id="hd-reg" class="form-control" placeholder="e.g. DL/CE/2023/001234">
+              <small style="color:var(--gray);font-size:.78rem;margin-top:4px;display:block">Registration number under the Clinical Establishments Act</small>
+            </div>
+          </div>
+          <!-- Document Upload for Auto-Verification -->
+          <div id="doc-upload-section" style="background:#f8fafc;border-radius:10px;padding:16px 18px;margin-bottom:20px;border:1.5px solid var(--gray-light)">
+            <div style="font-size:.82rem;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;display:flex;align-items:center;gap:6px">
+              <i class="fas fa-file-upload" style="color:var(--primary)"></i> Upload Verification Document
+            </div>
+            <p style="font-size:.84rem;color:var(--gray);margin-bottom:12px">Upload a clear photo or PDF of your hospital's registration certificate. Our team checks every document by hand before your hospital goes live.</p>
+            <div class="form-group" style="margin-bottom:12px"><label>Document type</label>
+              <select id="hd-doctype" class="form-control">
+                <option>Clinical Establishment registration certificate</option>
+                <option>Nursing Home / Hospital registration (state health department)</option>
+                <option>NABH / other accreditation certificate</option>
+                <option>GST registration certificate</option>
+              </select></div>
+            <div id="doc-drop-zone" onclick="document.getElementById('doc-file-input').click()" style="border:2px dashed var(--gray-light);border-radius:10px;padding:24px;text-align:center;cursor:pointer;transition:all .2s;background:#fff" onmouseover="this.style.borderColor='var(--primary)';this.style.background='#f0f9ff'" onmouseout="this.style.borderColor='var(--gray-light)';this.style.background='#fff'">
+              <i class="fas fa-cloud-upload-alt" style="font-size:2rem;color:var(--gray-light);margin-bottom:8px;display:block"></i>
+              <div style="font-weight:600;color:var(--dark);font-size:.9rem">Click to upload document</div>
+              <div style="font-size:.78rem;color:var(--gray);margin-top:4px">JPG, PNG or PDF (PDF up to 600 KB)</div>
+            </div>
+            <input type="file" id="doc-file-input" accept="image/*,.pdf" style="display:none" onchange="handleDocUpload(this)">
+            <div id="doc-preview" style="display:none;margin-top:12px;padding:12px;background:#fff;border-radius:8px;border:1px solid var(--gray-light);display:none;align-items:center;gap:12px">
+              <i class="fas fa-file-alt" style="font-size:1.4rem;color:var(--primary)"></i>
+              <div style="flex:1;min-width:0">
+                <div id="doc-filename" style="font-weight:600;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
+                <div id="doc-filesize" style="font-size:.78rem;color:var(--gray)"></div>
+              </div>
+              <button type="button" onclick="clearDocUpload()" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:1.1rem"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="doc-verify-status" style="display:none;margin-top:12px;padding:12px 14px;border-radius:8px;font-size:.88rem;font-weight:500"></div>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Details</button>
+            <button type="button" id="btn-submit-verify" onclick="submitForVerification()" class="btn btn-secondary"><i class="fas fa-paper-plane"></i> Submit for Verification</button>
+            <!-- Unverified state -->
+            <button type="button" class="btn btn-outline" id="btn-open-phone-verify" onclick="openPhoneVerifyModal()" style="display:flex;align-items:center;gap:8px">
+              <i class="fas fa-mobile-alt"></i> Verify Phone Number
+              <span id="phone-unverified-badge-inline" class="status pending" style="font-size:.75rem;padding:2px 8px"><i class="fas fa-clock"></i> Not Verified</span>
+            </button>
+            <!-- Verified state -->
+            <div id="phone-verified-wrap" style="display:none;align-items:center;gap:10px">
+              <span id="phone-verified-badge-inline" class="status verified" style="font-size:.88rem;padding:6px 14px"><i class="fas fa-check-circle"></i> Phone Verified</span>
+              <button type="button" id="btn-reverify" onclick="reVerifyPhone()" style="background:none;border:none;color:var(--gray);font-size:.8rem;cursor:pointer;text-decoration:underline;padding:0">
+                Re-verify
+              </button>
+            </div>
+          </div>
+        </form>
+        <div id="verify-info-box" style="display:none"></div>
+      </div>
+    </div>
+
+    <!-- ── PHONE VERIFY MODAL ── -->
+    <div id="phone-verify-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:9999;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)">
+      <div style="background:#fff;border-radius:20px;width:100%;max-width:440px;box-shadow:0 24px 60px rgba(0,0,0,.18);overflow:hidden;animation:modalPop .25s ease">
+
+        <!-- Modal Header -->
+        <div style="background:linear-gradient(135deg,var(--primary),#1d4ed8);padding:22px 24px 20px;color:#fff;position:relative">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:44px;height:44px;background:rgba(255,255,255,.18);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <i class="fas fa-mobile-alt" style="font-size:1.3rem"></i>
+            </div>
+            <div>
+              <h3 style="margin:0;font-size:1.1rem">Phone Verification</h3>
+              <p style="margin:2px 0 0;font-size:.82rem;opacity:.85">OTP will be sent to your mobile number</p>
+            </div>
+          </div>
+          <button onclick="closePhoneVerifyModal()" style="position:absolute;top:14px;right:16px;background:rgba(255,255,255,.2);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:background .2s" onmouseover="this.style.background='rgba(255,255,255,.35)'" onmouseout="this.style.background='rgba(255,255,255,.2)'">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div style="padding:24px">
+
+          <!-- STEP 1: Enter Phone -->
+          <div id="modal-step-phone">
+            <p style="color:var(--gray);font-size:.88rem;margin-bottom:18px;line-height:1.5">Enter your hospital's registered mobile number. We'll send a 6-digit OTP to verify it.</p>
+            <label style="font-weight:600;font-size:.88rem;display:block;margin-bottom:8px;color:var(--dark)">Mobile Number</label>
+            <div style="display:flex;border:2px solid var(--gray-light);border-radius:10px;overflow:hidden;background:#fff;transition:border-color .3s" id="modal-phone-wrap">
+              <span style="padding:13px 14px;background:#f8fafc;color:var(--gray);font-weight:700;font-size:.9rem;border-right:2px solid var(--gray-light);white-space:nowrap;display:flex;align-items:center;gap:6px">
+                🇮🇳 +91
+              </span>
+              <input type="tel" id="otp-phone-input" maxlength="10" placeholder="Enter 10-digit number"
+                style="flex:1;padding:13px 14px;border:none;outline:none;font-size:1rem;background:#fff;letter-spacing:.5px"
+                oninput="this.value=this.value.replace(/\D/g,'')"
+                onfocus="document.getElementById('modal-phone-wrap').style.borderColor='var(--primary)'"
+                onblur="document.getElementById('modal-phone-wrap').style.borderColor='var(--gray-light)'"
+                onkeypress="if(event.key==='Enter') sendOTP()">
+            </div>
+            <div id="otp-send-error" style="display:none;color:var(--danger);font-size:.83rem;margin-top:8px;display:flex;align-items:center;gap:6px"><i class="fas fa-exclamation-circle"></i> <span></span></div>
+            <button class="btn btn-primary" onclick="sendOTP()" style="width:100%;margin-top:18px;padding:14px;font-size:.95rem">
+              <i class="fas fa-paper-plane"></i> Send OTP
+            </button>
+          </div>
+
+          <!-- STEP 2: Enter OTP -->
+          <div id="modal-step-otp" style="display:none">
+            <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px 14px;margin-bottom:20px;display:flex;gap:10px;align-items:flex-start">
+              <i class="fas fa-check-circle" style="color:var(--success);font-size:1.1rem;margin-top:1px;flex-shrink:0"></i>
+              <div>
+                <p style="font-weight:600;color:#166534;font-size:.88rem;margin:0 0 2px">OTP sent to <span id="otp-sent-to" style="font-family:monospace"></span></p>
+                <p style="color:#15803d;font-size:.8rem;margin:0">Valid for 10 minutes</p>
+                <span style="display:inline-block;margin-top:6px;background:#f0fdf4;border-radius:20px;padding:3px 10px;font-size:.76rem;color:#166534">
+                  <i class="fas fa-sms"></i> Real SMS sent to your number
+                </span>
+              </div>
+            </div>
+
+            <label style="font-weight:600;font-size:.88rem;display:block;margin-bottom:12px;color:var(--dark)">Enter 6-Digit OTP</label>
+
+            <!-- Single hidden input + visual boxes overlay -->
+            <div style="position:relative;display:inline-block;width:100%" id="otp-boxes-wrap">
+              <!-- Hidden real input that captures all typing -->
+              <input type="tel" id="otp-hidden-input" maxlength="6" autocomplete="one-time-code"
+                style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2;font-size:16px"
+                oninput="syncOTPBoxes(this.value)" onkeydown="otpKeyDown(event)" onkeypress="if(event.key==='Enter') verifyOTP()">
+              <!-- Visual display boxes -->
+              <div style="display:flex;gap:10px;justify-content:center;pointer-events:none" id="otp-visual-boxes">
+                <div class="otp-vbox" id="vbox-0">·</div>
+                <div class="otp-vbox" id="vbox-1">·</div>
+                <div class="otp-vbox" id="vbox-2">·</div>
+                <div class="otp-vbox" id="vbox-3">·</div>
+                <div class="otp-vbox" id="vbox-4">·</div>
+                <div class="otp-vbox" id="vbox-5">·</div>
+              </div>
+            </div>
+
+            <div id="otp-verify-error" style="display:none;color:var(--danger);font-size:.83rem;margin-top:12px;display:flex;align-items:center;gap:6px"><i class="fas fa-times-circle"></i> <span></span></div>
+
+            <button class="btn btn-secondary" onclick="verifyOTP()" style="width:100%;margin-top:18px;padding:14px;font-size:.95rem" id="btn-verify-otp">
+              <i class="fas fa-shield-alt"></i> Verify OTP
+            </button>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+              <div style="font-size:.82rem;color:var(--gray);display:flex;align-items:center;gap:6px">
+                <button id="btn-resend-otp" onclick="resendOTP()" style="background:none;border:none;cursor:pointer;font-weight:600;font-size:.82rem;color:var(--primary);padding:0" disabled>
+                  <i class="fas fa-redo"></i> Resend
+                </button>
+                <span id="resend-timer" style="color:var(--gray)">(30s)</span>
+              </div>
+              <button onclick="resetOTPFlow()" style="background:none;border:none;cursor:pointer;font-size:.8rem;color:var(--gray);padding:0">
+                <i class="fas fa-edit"></i> Change Number
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Success -->
+          <div id="modal-step-success" style="display:none;text-align:center;padding:10px 0 6px">
+            <div style="width:80px;height:80px;background:#f0fdf4;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;border:3px solid #86efac">
+              <i class="fas fa-check-circle" style="color:var(--success);font-size:2.5rem"></i>
+            </div>
+            <h3 style="color:var(--success);margin-bottom:8px">Verified! 🎉</h3>
+            <p style="color:var(--gray);font-size:.9rem;margin-bottom:4px">Number <strong id="otp-verified-number" style="color:var(--dark)"></strong></p>
+            <p style="color:var(--gray);font-size:.82rem">has been successfully verified.</p>
+            <button class="btn btn-primary" onclick="closePhoneVerifyModal()" style="margin-top:22px;padding:12px 32px">
+              <i class="fas fa-times"></i> Close
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- HOSPITAL: APPOINTMENTS -->
+    <div id="h-appointments" class="dash-content">
+      <div class="page-hdr"><h1>Appointments</h1><button class="btn btn-outline btn-sm" id="btn-refresh-happts"><i class="fas fa-sync-alt"></i> Refresh</button></div>
+
+      <!-- SOS Alerts -->
+      <div id="sos-alerts-section" style="margin-bottom:20px;display:none">
+        <div style="background:#fef2f2;border:2px solid #fca5a5;border-radius:12px;padding:16px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <i class="fas fa-exclamation-triangle" style="color:#ef4444;font-size:1.2rem;animation:sosPulse 1s infinite"></i>
+            <strong style="color:#dc2626;font-size:1rem">Active SOS Alerts</strong>
+          </div>
+          <div id="sos-alerts-list"></div>
+        </div>
+      </div>
+      <div class="booking-layout">
+        <div class="card booking-form">
+          <h3 style="margin-bottom:14px">Appointment Requests</h3>
+          <div id="ha-toolbar"></div>
+          <div id="ha-chips"></div>
+          <div id="h-appt-list"><p style="color:var(--gray)">Loading...</p></div>
+        </div>
+        <div style="width:360px;flex-shrink:0">
+          <!-- Availability Calendar Card -->
+          <div class="card" style="padding:0;overflow:hidden;margin-bottom:16px">
+            <div style="background:var(--primary);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center">
+              <button id="h-cal-prev" style="background:rgba(255,255,255,.2);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:.9rem"><i class="fas fa-chevron-left"></i></button>
+              <strong id="h-cal-month" style="font-size:1rem">Month</strong>
+              <button id="h-cal-next" style="background:rgba(255,255,255,.2);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:.9rem"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div style="padding:16px">
+              <!-- Legend -->
+              <div style="display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap">
+                <span style="display:flex;align-items:center;gap:5px;font-size:.75rem;color:var(--gray)"><span style="width:10px;height:10px;background:#dcfce7;border-radius:3px;border:1px solid #86efac;display:inline-block"></span>Available</span>
+                <span style="display:flex;align-items:center;gap:5px;font-size:.75rem;color:var(--gray)"><span style="width:10px;height:10px;background:#fef9c3;border-radius:3px;border:1px solid #fde047;display:inline-block"></span>Partial</span>
+                <span style="display:flex;align-items:center;gap:5px;font-size:.75rem;color:var(--gray)"><span style="width:10px;height:10px;background:#fee2e2;border-radius:3px;border:1px solid #fca5a5;display:inline-block"></span>Full</span>
+                <span style="display:flex;align-items:center;gap:5px;font-size:.75rem;color:var(--gray)"><span style="width:10px;height:10px;background:#f1f5f9;border-radius:3px;border:1px solid #cbd5e1;display:inline-block"></span>Closed</span>
+              </div>
+              <div class="cal-grid" id="h-cal-grid"></div>
+            </div>
+          </div>
+          <!-- Time Slots Card -->
+          <div class="card" style="padding:0;overflow:hidden">
+            <div id="h-slots-header" style="padding:14px 16px;border-bottom:1px solid var(--gray-light);background:#f8fafc;display:flex;justify-content:space-between;align-items:center">
+              <span style="font-weight:700;font-size:.9rem"><i class="fas fa-clock" style="color:var(--primary);margin-right:6px"></i>Time Slots</span>
+              <span id="h-slots-date" style="font-size:.78rem;color:var(--gray)">Select a date</span>
+            </div>
+            <div id="h-time-slots" style="padding:14px;display:flex;flex-wrap:wrap;gap:8px;min-height:80px"></div>
+            <div id="h-slots-summary" style="padding:10px 16px;background:#f8fafc;border-top:1px solid var(--gray-light);font-size:.78rem;color:var(--gray);display:none"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="h-queries" class="dash-content">
+      <div class="page-hdr"><h1>Patient Queries</h1><button class="btn btn-outline btn-sm" id="btn-refresh-hqueries"><i class="fas fa-sync-alt"></i> Refresh</button></div>
+      <div style="display:flex;height:620px;border-radius:16px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.12);border:1px solid var(--gray-light)">
+        <div style="width:290px;background:#fff;border-right:1px solid var(--gray-light);display:flex;flex-direction:column;flex-shrink:0">
+          <div style="padding:16px 18px;font-weight:700;font-size:.95rem;border-bottom:1px solid var(--gray-light);background:#f8fafc;display:flex;align-items:center;gap:8px">
+            <i class="fas fa-users" style="color:var(--primary)"></i> Patients
+            <span id="h-patient-count" style="margin-left:auto;background:var(--primary);color:#fff;font-size:.72rem;padding:2px 8px;border-radius:20px;font-weight:600">5</span>
+          </div>
+          <div id="h-chat-list" style="overflow-y:auto;flex:1"></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+          <div id="h-chat-hdr" style="padding:16px 20px;background:#fff;border-bottom:1px solid var(--gray-light);display:flex;align-items:center;gap:14px;box-shadow:0 2px 6px rgba(0,0,0,.04)">
+            <div style="width:42px;height:42px;background:var(--gray-light);color:var(--gray);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem">P</div>
+            <div><strong style="font-size:1rem">Select a patient</strong><div style="font-size:.8rem;color:var(--gray)">Choose from the left panel</div></div>
+          </div>
+          <div id="h-chat-msgs" style="flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:#f8fafc">
+            <div id="h-chat-placeholder" style="text-align:center;color:var(--gray);font-size:.88rem;margin:auto">
+              <i class="fas fa-comment-medical" style="font-size:2.5rem;opacity:.25;display:block;margin-bottom:12px"></i>
+              Select a patient to view their conversation
+            </div>
+          </div>
+          <div style="padding:14px 18px;background:#fff;border-top:1px solid var(--gray-light);display:flex;gap:10px;align-items:center">
+            <input type="text" id="h-chat-input" placeholder="Type your reply to the patient..." disabled
+              style="flex:1;padding:12px 16px;border:2px solid var(--gray-light);border-radius:24px;font-size:.9rem;outline:none;background:#f8fafc">
+            <button id="h-btn-send" disabled
+              style="width:44px;height:44px;background:var(--primary);color:#fff;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;opacity:.5">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="h-doctors" class="dash-content">
+      <div class="page-hdr">
+        <h1>Our Doctors</h1>
+        <button class="btn btn-primary btn-sm" onclick="openDoctorModal()"><i class="fas fa-user-plus"></i> Add Doctor</button>
+      </div>
+      <div id="h-doctors-grid" style="display:flex;flex-direction:column;gap:16px;">
+        <p style="color:var(--gray);text-align:center;padding:32px">No doctors added yet. Click <strong>Add Doctor</strong> to get started.</p>
+      </div>
+    </div>
+
+    <!-- DOCTOR VIEW DETAILS MODAL -->
+    <div id="doctor-view-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:9999;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)">
+      <div style="background:#fff;border-radius:20px;width:100%;max-width:500px;box-shadow:0 24px 60px rgba(0,0,0,.18);overflow:hidden;animation:modalPop .25s ease;max-height:90vh;overflow-y:auto">
+        <div style="background:linear-gradient(135deg,var(--primary),#1d4ed8);padding:22px 24px 20px;color:#fff;display:flex;align-items:center;gap:14px;position:relative">
+          <div id="dv-avatar" style="flex-shrink:0"></div>
+          <div style="min-width:0;flex:1">
+            <h3 id="dv-name" style="margin:0;font-size:1.15rem;color:#fff"></h3>
+            <p id="dv-spec" style="margin:3px 0 0;font-size:.85rem;opacity:.9"></p>
+          </div>
+          <button type="button" onclick="closeDoctorViewModal()" style="background:rgba(255,255,255,.2);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;flex-shrink:0"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="dv-body" style="padding:20px 24px 8px"></div>
+        <div style="padding:8px 24px 22px;display:flex;gap:10px">
+          <button type="button" class="btn btn-outline" style="flex:1" onclick="closeDoctorViewModal()">Close</button>
+          <button type="button" class="btn btn-primary" style="flex:1" id="dv-edit-btn"><i class="fas fa-edit"></i> Edit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOCTOR ADD/EDIT MODAL -->
+    <div id="doctor-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:9999;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)">
+      <div style="background:#fff;border-radius:20px;width:100%;max-width:500px;box-shadow:0 24px 60px rgba(0,0,0,.18);overflow:hidden;animation:modalPop .25s ease;max-height:90vh;overflow-y:auto">
+        <div style="background:linear-gradient(135deg,var(--primary),#1d4ed8);padding:22px 24px 20px;color:#fff;position:relative;display:flex;align-items:center;gap:12px">
+          <div style="width:44px;height:44px;background:rgba(255,255,255,.18);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <i class="fas fa-user-md" style="font-size:1.3rem"></i>
+          </div>
+          <div>
+            <h3 id="doctor-modal-title" style="margin:0;font-size:1.1rem">Add Doctor</h3>
+            <p style="margin:2px 0 0;font-size:.82rem;opacity:.85">Fill in the doctor's details</p>
+          </div>
+          <button onclick="closeDoctorModal()" style="position:absolute;top:14px;right:16px;background:rgba(255,255,255,.2);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div style="padding:24px">
+          <input type="hidden" id="doctor-edit-idx" value="-1">
+          <div class="form-group"><label>Doctor's Full Name <span style="color:var(--danger)">*</span></label><input type="text" id="dr-name" class="form-control" placeholder="e.g. Dr. Anil Sharma"></div>
+          <div class="form-group"><label>Specialization <span style="color:var(--danger)">*</span></label><input type="text" id="dr-spec" class="form-control" placeholder="e.g. Cardiologist, Pediatrician"></div>
+          <div class="form-group"><label>Qualification</label><input type="text" id="dr-qual" class="form-control" placeholder="e.g. MBBS, MD, MS"></div>
+          <div class="form-group"><label>Contact Number <span style="color:var(--danger)">*</span></label><input type="tel" id="dr-phone" class="form-control" placeholder="10-digit mobile number"></div>
+          <div class="form-group"><label>Email</label><input type="email" id="dr-email" class="form-control" placeholder="doctor@hospital.com"></div>
+          <div class="form-group"><label>Experience (years)</label><input type="number" id="dr-exp" class="form-control" placeholder="e.g. 10" min="0"></div>
+          <div class="form-group">
+            <label>Available Days</label>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px" id="dr-days-wrap">
+              <label style="display:flex;align-items:center;gap:5px;font-weight:400;cursor:pointer"><input type="checkbox" value="Mon"> Mon</label>
+              <label style="display:flex;align-items:center;gap:5px;font-weight:400;cursor:pointer"><input type="checkbox" value="Tue"> Tue</label>
+              <label style="display:flex;align-items:center;gap:5px;font-weight:400;cursor:pointer"><input type="checkbox" value="Wed"> Wed</label>
+              <label style="display:flex;align-items:center;gap:5px;font-weight:400;cursor:pointer"><input type="checkbox" value="Thu"> Thu</label>
+              <label style="display:flex;align-items:center;gap:5px;font-weight:400;cursor:pointer"><input type="checkbox" value="Fri"> Fri</label>
+              <label style="display:flex;align-items:center;gap:5px;font-weight:400;cursor:pointer"><input type="checkbox" value="Sat"> Sat</label>
+              <label style="display:flex;align-items:center;gap:5px;font-weight:400;cursor:pointer"><input type="checkbox" value="Sun"> Sun</label>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="form-group"><label>Start Time</label><input type="time" id="dr-time-start" class="form-control"></div>
+            <div class="form-group"><label>End Time</label><input type="time" id="dr-time-end" class="form-control"></div>
+          </div>
+          <div class="form-group"><label>Consultation Fee (₹)</label><input type="number" id="dr-fee" class="form-control" placeholder="e.g. 500" min="0"></div>
+          <div class="form-group">
+            <label>Doctor's Photo</label>
+            <div style="display:flex;align-items:center;gap:16px;margin-top:6px">
+              <div id="dr-photo-preview" style="width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:700;flex-shrink:0;overflow:hidden;border:2px solid var(--gray-light)">
+                <i class="fas fa-user-md"></i>
+              </div>
+              <div style="flex:1">
+                <label for="dr-photo-input" style="display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:#fff;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:.88rem;font-weight:600;margin-bottom:6px">
+                  <i class="fas fa-camera"></i> Upload Photo
+                </label>
+                <input type="file" id="dr-photo-input" accept="image/*" style="display:none" onchange="previewDoctorPhoto(this)">
+                <div style="font-size:.78rem;color:var(--gray)">JPG, PNG or WebP · Max 2 MB</div>
+                <button type="button" id="dr-photo-clear" onclick="clearDoctorPhoto()" style="display:none;margin-top:4px;background:none;border:none;color:var(--danger);font-size:.8rem;cursor:pointer;padding:0"><i class="fas fa-times"></i> Remove photo</button>
+              </div>
+            </div>
+            <input type="hidden" id="dr-photo-data" value="">
+          </div>
+
+          <!-- DOCTOR LOGIN ID GENERATION -->
+          <div style="margin-top:6px;padding:16px;background:#f8fafc;border:1.5px dashed var(--gray-light);border-radius:12px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+              <i class="fas fa-key" style="color:var(--primary)"></i>
+              <strong style="font-size:.92rem">Doctor Portal Login</strong>
+            </div>
+            <input type="hidden" id="doctor-edit-doctorid" value="">
+            <input type="hidden" id="doctor-edit-password" value="">
+            <button type="button" class="btn btn-outline btn-sm" style="width:100%" onclick="generateDoctorIdInModal()">
+              <i class="fas fa-magic"></i> Generate ID for Doctor
+            </button>
+            <div id="dr-gen-creds-box" class="hidden" style="margin-top:12px">
+              <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:.9rem;background:#eef2ff;border-radius:8px;padding:10px 12px;margin-bottom:10px">
+                <span><i class="fas fa-id-badge" style="color:var(--primary)"></i> <strong>ID:</strong> <span id="dr-gen-id-text"></span></span>
+                <span><i class="fas fa-lock" style="color:var(--primary)"></i> <strong>Password:</strong> <span id="dr-gen-pass-text"></span></span>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" style="width:100%" onclick="shareDoctorCredsFromModal()">
+                <i class="fas fa-share-alt"></i> Share with Doctor
+              </button>
+              <div style="font-size:.76rem;color:var(--gray);margin-top:6px">This ID &amp; password won't show on the doctor's card — share it with them directly. Save the doctor to keep it.</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:4px">
+            <button class="btn btn-primary" style="flex:1" onclick="saveDoctor()"><i class="fas fa-save"></i> Save Doctor</button>
+            <button class="btn btn-outline" style="flex:1" onclick="closeDoctorModal()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ══════ HOSPITAL BLOOD BANK MANAGEMENT ══════ -->
+    <div id="h-beds" class="dash-content">
+      <div class="page-hdr">
+        <h1>Bed Availability</h1>
+        <button class="btn btn-sm" style="background:#0369a1;color:#fff" onclick="openBedUpdateModal()"><i class="fas fa-bed"></i> Update Beds</button>
+      </div>
+
+      <!-- Info banner -->
+      <div style="background:linear-gradient(135deg,#0c4a6e,#0369a1);border-radius:14px;padding:18px 22px;color:#fff;margin-bottom:22px;display:flex;align-items:center;gap:16px">
+        <div style="width:52px;height:52px;background:rgba(255,255,255,.18);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0">🛏️</div>
+        <div>
+          <div style="font-weight:700;font-size:1rem;margin-bottom:3px">Live Bed Availability</div>
+          <div style="font-size:.83rem;opacity:.9">This updates in real time on the patient Emergency (SOS) screen. Last updated: <span id="hbed-last-updated">Never</span></div>
+        </div>
+      </div>
+
+      <!-- Bed grid -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-bottom:20px" id="hbed-stock-grid">
+        <!-- rendered by renderHospBedGrid() -->
+      </div>
+
+      <!-- Emergency status -->
+      <div class="card" style="max-width:520px;padding:18px 22px" id="hbed-emergency-card">
+        <!-- rendered by renderHospBedGrid() -->
+      </div>
+    </div>
+
+    <!-- Bed Update Modal -->
+    <div id="bed-update-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:9999;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)">
+      <div style="background:#fff;border-radius:20px;width:100%;max-width:460px;box-shadow:0 24px 60px rgba(0,0,0,.18);overflow:hidden;animation:modalPop .25s ease;max-height:90vh;overflow-y:auto">
+        <div style="background:linear-gradient(135deg,#0c4a6e,#0369a1);padding:22px 24px 20px;color:#fff;position:relative">
+          <h3 style="margin:0;font-size:1.1rem">Update Bed Availability</h3>
+          <p style="margin:4px 0 0;font-size:.83rem;opacity:.85">Set current bed counts — patients see this live during emergencies</p>
+          <button onclick="closeBedUpdateModal()" style="position:absolute;top:14px;right:16px;background:rgba(255,255,255,.2);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center"><i class="fas fa-times"></i></button>
+        </div>
+        <div style="padding:22px">
+          <div class="form-group">
+            <label><i class="fas fa-procedures" style="color:#0369a1;margin-right:6px"></i>ICU Beds</label>
+            <input type="number" id="hbed-inp-icu" class="form-control" min="0" max="999" value="0">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-bed" style="color:#0369a1;margin-right:6px"></i>General Beds</label>
+            <input type="number" id="hbed-inp-general" class="form-control" min="0" max="999" value="0">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-lungs" style="color:#0369a1;margin-right:6px"></i>Ventilators</label>
+            <input type="number" id="hbed-inp-ventilator" class="form-control" min="0" max="999" value="0">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-ambulance" style="color:#0369a1;margin-right:6px"></i>Emergency Status</label>
+            <select id="hbed-inp-emergency" class="form-control">
+              <option value="available">Available — accepting emergencies</option>
+              <option value="full">Full — ICU/beds at capacity</option>
+              <option value="unavailable">Not Available — diverting patients</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:6px">
+            <button class="btn btn-primary" style="flex:1;background:#0369a1" onclick="saveBedStock()"><i class="fas fa-save"></i> Save</button>
+            <button class="btn btn-outline" style="flex:1" onclick="closeBedUpdateModal()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="h-bloodbank" class="dash-content">
+      <div class="page-hdr">
+        <h1>Blood Bank Inventory</h1>
+        <button class="btn btn-sm" style="background:#dc2626;color:#fff" onclick="openBloodUpdateModal()"><i class="fas fa-tint"></i> Update Stock</button>
+      </div>
+
+      <!-- Info banner -->
+      <div style="background:linear-gradient(135deg,#7f1d1d,#dc2626);border-radius:14px;padding:18px 22px;color:#fff;margin-bottom:22px;display:flex;align-items:center;gap:16px">
+        <div style="width:52px;height:52px;background:rgba(255,255,255,.18);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0">🩸</div>
+        <div>
+          <div style="font-weight:700;font-size:1rem;margin-bottom:3px">Blood Bank & Donor Registry</div>
+          <div style="font-size:.83rem;opacity:.9">Update stock levels so patients in need can find blood at your hospital. Last updated: <span id="hbb-last-updated">Never</span></div>
+        </div>
+      </div>
+
+      <!-- Blood group grid -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-bottom:28px" id="hbb-stock-grid">
+        <!-- rendered by renderHospBloodGrid() -->
+      </div>
+
+      <!-- Incoming blood requests from patients -->
+      <div>
+        <h2 style="font-size:1.05rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px"><i class="fas fa-inbox" style="color:#dc2626"></i> Blood Requests from Patients</h2>
+        <div id="hbb-requests-list">
+          <div style="text-align:center;padding:32px 20px;color:var(--gray)"><i class="fas fa-tint" style="font-size:2rem;opacity:.25;display:block;margin-bottom:10px"></i>No blood requests yet</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blood Update Modal -->
+    <div id="blood-update-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:9999;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)">
+      <div style="background:#fff;border-radius:20px;width:100%;max-width:520px;box-shadow:0 24px 60px rgba(0,0,0,.18);overflow:hidden;animation:modalPop .25s ease;max-height:90vh;overflow-y:auto">
+        <div style="background:linear-gradient(135deg,#7f1d1d,#dc2626);padding:22px 24px 20px;color:#fff;position:relative">
+          <h3 style="margin:0;font-size:1.1rem">Update Blood Stock</h3>
+          <p style="margin:4px 0 0;font-size:.83rem;opacity:.85">Set units available for each blood group</p>
+          <button onclick="closeBloodUpdateModal()" style="position:absolute;top:14px;right:16px;background:rgba(255,255,255,.2);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center"><i class="fas fa-times"></i></button>
+        </div>
+        <div style="padding:22px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px" id="blood-modal-inputs">
+            <!-- rendered dynamically -->
+          </div>
+          <div class="form-group">
+            <label>City / Location</label>
+            <input type="text" id="hbb-city" class="form-control" placeholder="e.g. Delhi, Mumbai, Pune">
+          </div>
+          <div class="form-group">
+            <label>Blood Bank Contact (optional)</label>
+            <input type="text" id="hbb-contact" class="form-control" placeholder="Blood bank helpline number">
+          </div>
+          <div style="display:flex;gap:12px;margin-top:6px">
+            <button class="btn btn-primary" style="flex:1;background:#dc2626" onclick="saveBloodStock()"><i class="fas fa-save"></i> Save Inventory</button>
+            <button class="btn btn-outline" style="flex:1" onclick="closeBloodUpdateModal()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="h-profile" class="dash-content">
+      <div class="page-hdr"><h1>Edit Profile</h1></div>
+      <div class="card" style="max-width:780px">
+        <div class="profile-section">
+          <div class="profile-photo" id="h-profile-photo">H</div>
+          <div><h3>Hospital Profile</h3><p style="color:var(--gray)">Update your hospital information</p></div>
+        </div>
+        <form id="form-hprofile">
+          <div class="form-group"><label>Hospital Name</label><input type="text" id="hp-name" class="form-control"></div>
+          <div class="form-group"><label>Address</label><input type="text" id="hp-addr" class="form-control"></div>
+          <div class="form-group"><label>Contact</label><input type="text" id="hp-phone" class="form-control"></div>
+          <div class="form-group"><label>Email</label><input type="email" id="hp-email" class="form-control"></div>
+          <div class="form-group"><label>Description</label><textarea id="hp-desc" class="form-control" rows="3" placeholder="Describe your hospital..."></textarea></div>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+  <nav class="bottom-nav">
+    <ul class="bnav-list">
+      <li><button class="bnav-item active" data-tab="h-dashboard" data-portal="hospital"><i class="fas fa-chart-pie bnav-icon"></i><span class="bnav-text">Dashboard</span></button></li>
+      <li><button class="bnav-item" data-tab="h-verification" data-portal="hospital"><i class="fas fa-clipboard-check bnav-icon"></i><span class="bnav-text">Verification</span></button></li>
+      <li><button class="bnav-item" data-tab="h-appointments" data-portal="hospital"><i class="fas fa-calendar-check bnav-icon"></i><span class="bnav-text">Appointments</span></button></li>
+      <li><button class="bnav-item" data-tab="h-queries" data-portal="hospital"><i class="fas fa-question-circle bnav-icon"></i><span class="bnav-text">Queries</span></button></li>
+      <li><button class="bnav-item" data-tab="h-doctors" data-portal="hospital"><i class="fas fa-user-md bnav-icon"></i><span class="bnav-text">Doctors</span></button></li>
+      <li><button class="bnav-item" data-tab="h-beds" data-portal="hospital" style="color:#0369a1"><i class="fas fa-bed bnav-icon"></i><span class="bnav-text">Beds</span></button></li>
+      <li><button class="bnav-item" data-tab="h-bloodbank" data-portal="hospital" style="color:#dc2626"><i class="fas fa-tint bnav-icon"></i><span class="bnav-text">Blood Bank</span></button></li>
+      <li><button class="bnav-item" data-tab="h-profile" data-portal="hospital"><i class="fas fa-user-edit bnav-icon"></i><span class="bnav-text">Profile</span></button></li>
+    </ul>
+  </nav>
+</section>
+
+<!-- PATIENT DASHBOARD -->
+<!-- ADMIN: hospital verification review -->
+<section id="page-admin" class="hidden">
+  <div class="container dash-wrap">
+    <div class="page-hdr">
+      <div>
+        <h1>Hospital Verification</h1>
+        <p style="color:var(--gray);margin-top:4px">Review documents, confirm them with the issuing authority, then approve or reject. Only approved hospitals are shown to patients.</p>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="loadAdminQueue()"><i class="fas fa-rotate"></i> Refresh</button>
+    </div>
+    <div class="doc-ov-grid" id="adm-stats"></div>
+    <div id="adm-tabs" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px"></div>
+    <div id="adm-list"></div>
+  </div>
+</section>
+<div id="adm-review-overlay" class="dr-profile-modal-overlay" onclick="if(event.target===this)closeAdminReview()">
+  <div class="dr-profile-modal" id="adm-review-modal" style="max-width:720px;max-height:90vh;overflow:auto"></div>
+</div>
+
+<section id="page-patient" class="hidden">
+  <div class="container dash-wrap">
+
+    <div id="p-hospitals" class="dash-content active">
+      <div class="page-hdr">
+        <h1>Find Verified Hospitals</h1>
+        <div class="search-box"><i class="fas fa-search"></i><input type="text" id="p-search" placeholder="Search hospitals..."></div>
+      </div>
+      <div class="hosp-grid" id="p-hosp-grid"><p style="color:var(--gray)">Loading hospitals...</p></div>
+    </div>
+
+    <!-- HOSPITAL DETAIL SUB-PAGE -->
+    <div id="p-hosp-detail" class="dash-content" style="display:none">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+        <button onclick="closeHospitalDetail()" class="btn btn-outline btn-sm"><i class="fas fa-arrow-left"></i> Back</button>
+        <h1 id="hd-page-title" style="font-size:1.5rem;margin:0">Hospital Details</h1>
+      </div>
+
+      <!-- Hospital info card -->
+      <div class="card" style="margin-bottom:24px">
+        <div style="display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap">
+          <div id="hd-avatar" style="width:64px;height:64px;background:var(--primary);color:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700;flex-shrink:0">H</div>
+          <div style="flex:1;min-width:200px">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+              <h2 id="hd-name-title" style="font-size:1.2rem;margin:0"></h2>
+              <span class="verified-badge"><i class="fas fa-check-circle"></i> Verified</span>
+              <span id="hd-valid-till" style="font-size:.75rem;color:var(--gray)"></span>
+            </div>
+            <div class="info-row"><i class="fas fa-map-marker-alt"></i><span id="hd-address"></span></div>
+            <div class="info-row"><i class="fas fa-stethoscope"></i><span id="hd-specialties"></span></div>
+            <div class="info-row"><i class="fas fa-clock"></i><span id="hd-hours-info"></span></div>
+            <div class="info-row" id="hd-phone-row"><i class="fas fa-phone"></i><span id="hd-phone-info"></span></div>
+            <div class="info-row" id="hd-email-row"><i class="fas fa-envelope"></i><span id="hd-email-info"></span></div>
+          </div>
+        </div>
+        <div id="hd-desc-wrap" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--gray-light);color:var(--gray);font-size:.9rem;display:none"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--gray-light)">
+          <button class="btn btn-primary btn-sm" id="hd-btn-book"><i class="fas fa-calendar-plus"></i> Book Appointment</button>
+          <button class="btn btn-outline btn-sm" id="hd-btn-query"><i class="fas fa-comment"></i> Send Query</button>
+          <button class="btn btn-outline btn-sm" id="hd-btn-call" style="display:none"><i class="fas fa-phone"></i> Call</button>
+        </div>
+      </div>
+
+      <!-- Bed availability (live, from hospital) -->
+      <div class="card" style="margin-bottom:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <h2 style="font-size:1.1rem;font-weight:700;margin:0;display:flex;align-items:center;gap:8px"><i class="fas fa-bed" style="color:#0369a1"></i> Bed Availability</h2>
+          <span id="hd-bed-updated" style="font-size:.72rem;color:var(--gray)"></span>
+        </div>
+        <div id="hd-beds"></div>
+      </div>
+
+      <!-- Blood bank stock -->
+      <div class="card" style="margin-bottom:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+          <h2 style="font-size:1.1rem;font-weight:700;margin:0;display:flex;align-items:center;gap:8px"><i class="fas fa-tint" style="color:#dc2626"></i> Blood Bank</h2>
+          <span id="hd-bb-updated" style="font-size:.72rem;color:var(--gray)"></span>
+        </div>
+        <div id="hd-bloodbank"></div>
+      </div>
+
+      <!-- Doctors section -->
+      <div>
+        <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px"><i class="fas fa-user-md" style="color:var(--primary)"></i> Our Doctors</h2>
+        <div id="hd-doctors-list"></div>
+      </div>
+    </div>
+
+
+    <div id="p-booking" class="dash-content">
+      <div class="page-hdr">
+        <h1>Book Appointment</h1>
+        <button class="btn btn-outline btn-sm" id="btn-my-appts"><i class="fas fa-list"></i> My Appointments</button>
+      </div>
+      <div id="my-appts-panel" class="hidden card" style="margin-bottom:24px">
+        <h3 style="margin-bottom:14px">My Appointments</h3>
+        <div id="my-appts-list"></div>
+      </div>
+      <div class="booking-layout">
+        <div class="card booking-form">
+          <div class="form-group"><label>Select Hospital</label><select id="book-hosp" class="form-control"><option value="">-- Select Hospital --</option></select></div>
+          <div class="form-group"><label>Purpose of Visit</label>
+            <select id="book-purpose" class="form-control">
+              <option value="consultation">General Consultation</option><option value="followup">Follow-up Visit</option>
+              <option value="emergency">Emergency</option><option value="test">Medical Test</option><option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Additional Notes</label><textarea id="book-notes" class="form-control" rows="3" placeholder="Any symptoms or special requirements"></textarea></div>
+          <button class="btn btn-primary" id="btn-confirm-book"><i class="fas fa-calendar-check"></i> Confirm Booking</button>
+        </div>
+        <div class="cal-wrap">
+          <div class="cal-hdr">
+            <button class="btn btn-outline btn-sm" id="p-cal-prev"><i class="fas fa-chevron-left"></i></button>
+            <strong id="p-cal-month">Month</strong>
+            <button class="btn btn-outline btn-sm" id="p-cal-next"><i class="fas fa-chevron-right"></i></button>
+          </div>
+          <div class="cal-grid" id="p-cal-grid"></div>
+          <p style="font-weight:600;margin-bottom:10px">Available Slots</p>
+          <div class="time-slots" id="p-time-slots"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="p-queries" class="dash-content">
+      <div class="page-hdr"><h1>Ask a Query</h1></div>
+      <div class="chat-wrap">
+        <div class="chat-sidebar">
+          <div style="padding:14px;font-weight:600;border-bottom:1px solid var(--gray-light)">Hospitals</div>
+          <div id="p-chat-list"></div>
+        </div>
+        <div class="chat-main">
+          <div class="chat-hdr" id="p-chat-hdr">
+            <div class="avatar" style="background:var(--primary)">H</div>
+            <div><strong>Select a hospital</strong><div style="font-size:.82rem;color:var(--gray)">Choose from the left</div></div>
+          </div>
+          <div class="chat-msgs" id="p-chat-msgs"></div>
+          <div class="chat-input-row">
+            <input type="text" id="p-chat-input" placeholder="Type your message..." disabled>
+            <button class="btn btn-primary btn-sm" id="btn-send-msg" disabled><i class="fas fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="p-medicine" class="dash-content">
+      <div class="page-hdr">
+        <h1>Medicine Booking</h1>
+        <button class="btn btn-outline btn-sm" id="btn-med-reset"><i class="fas fa-redo"></i> New Order</button>
+      </div>
+      <div class="med-card">
+        <div class="med-hdr">
+          <div class="med-brand">💊</div>
+          <div><strong style="font-size:1.2rem;color:#0b2b3f">MedChat</strong></div>
+          <span style="margin-left:auto;background:#d0ebff;padding:3px 12px;border-radius:32px;font-size:.8rem;font-weight:600">Rx</span>
+        </div>
+        <div class="med-msgs" id="med-msgs">
+          <div class="med-bubble">👋 Click <strong>+</strong> below to upload a prescription, or type medicine names directly.</div>
+          <div class="med-meta">MedBot · just now</div>
+        </div>
+        <div class="med-bar">
+          <div class="med-plus-wrap">
+            <button class="med-plus" id="med-plus">+</button>
+            <div class="med-menu" id="med-menu">
+              <button class="med-menu-btn" id="med-camera">📷 Camera</button>
+              <button class="med-menu-btn" id="med-photos">🖼️ Photos</button>
+              <button class="med-menu-btn" id="med-files">📁 Files</button>
+            </div>
+          </div>
+          <input type="text" class="med-input" id="med-text" placeholder="Type medicine name...">
+          <button class="med-send" id="med-send">➤</button>
+        </div>
+      </div>
+      <input type="file" id="inp-camera" accept="image/*" capture="environment" style="display:none">
+      <input type="file" id="inp-photos" accept="image/*" style="display:none">
+      <input type="file" id="inp-files" accept="image/*,application/pdf" style="display:none">
+
+      <!-- Order History -->
+      <div style="margin-top:28px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <h2 style="font-size:1.2rem">🧾 My Orders</h2>
+          <button class="btn btn-outline btn-sm" id="btn-refresh-orders"><i class="fas fa-sync-alt"></i> Refresh</button>
+        </div>
+        <div id="med-orders-list">
+          <p style="color:var(--gray);text-align:center;padding:20px">Loading orders...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ RX DECODER PAGE ══════════════ -->
+    <div id="p-rxdecoder" class="dash-content">
+      <div class="page-hdr">
+        <h1>Prescription Decoder</h1>
+        <button class="btn btn-outline btn-sm" id="btn-rx-reset"><i class="fas fa-redo"></i> New Chat</button>
+      </div>
+
+      <!-- Info banner -->
+      <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1.5px solid #bfdbfe;border-radius:14px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:flex-start;gap:12px">
+        <div style="width:36px;height:36px;background:#2563eb;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;flex-shrink:0"><i class="fas fa-info-circle"></i></div>
+        <div>
+          <div style="font-weight:700;color:#1e3a5f;font-size:.92rem;margin-bottom:3px">How to use</div>
+          <div style="color:#3b5bdb;font-size:.82rem;line-height:1.5">Type your prescription text, or tap <strong>+</strong> to upload a photo of your prescription slip. Our AI reads and explains every medicine in simple everyday language.</div>
+        </div>
+      </div>
+
+      <!-- Chat card — same style as MedChat -->
+      <div class="med-card" style="max-width:100%">
+        <div class="med-hdr">
+          <div class="med-brand" style="background:linear-gradient(135deg,#7c3aed,#2563eb)">📋</div>
+          <div>
+            <strong style="font-size:1.1rem;color:#0b2b3f">RxDecoder</strong>
+            <div style="font-size:.75rem;color:#617e99;margin-top:1px">Prescription to Plain English</div>
+          </div>
+          <span style="margin-left:auto;background:#ede9fe;color:#7c3aed;padding:3px 12px;border-radius:32px;font-size:.8rem;font-weight:700">AI</span>
+        </div>
+
+        <div class="med-msgs" id="rx-msgs" style="min-height:360px;max-height:460px">
+          <div class="med-bubble" style="background:linear-gradient(135deg,#f5f3ff,#ede9fe);border-color:#c4b5fd">
+            👋 Hello! I'm <strong>RxDecoder</strong>. I can help you with:<br><br>
+            📋 <strong>Decode a prescription</strong> — type or upload a photo of your prescription slip<br>
+            💬 <strong>Answer health questions</strong> — ask anything about medicines, symptoms, or dosage<br>
+            🖼️ <strong>Read prescription images</strong> — tap <strong>+</strong> to use Camera, Gallery or Files
+          </div>
+          <div class="med-meta">RxDecoder · just now</div>
+
+          <!-- Quick example chips — mix of prescriptions and questions -->
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
+            <button class="rx-chip" onclick="rxSendExample('Tab. Metformin 500mg OD after meals')">💊 Decode: Metformin OD</button>
+            <button class="rx-chip" onclick="rxSendExample('Syp. Amoxicillin 250mg/5ml, 5ml TDS for 7 days')">🧴 Decode: Amoxicillin Syrup</button>
+            <button class="rx-chip" onclick="rxSendExample('What does BD mean on a prescription?')">❓ What does BD mean?</button>
+            <button class="rx-chip" onclick="rxSendExample('Can I take Paracetamol on an empty stomach?')">🍽️ Paracetamol with food?</button>
+            <button class="rx-chip" onclick="rxSendExample('Tab. Atorvastatin 10mg HS, Tab. Aspirin 75mg OD, Cap. Omeprazole 20mg AC')">📝 Full 3-medicine prescription</button>
+            <button class="rx-chip" onclick="rxSendExample('What are the side effects of Amoxicillin?')">⚠️ Side effects of Amoxicillin</button>
+          </div>
+        </div>
+
+        <!-- Input bar — identical layout to MedChat -->
+        <div class="med-bar">
+          <div class="med-plus-wrap">
+            <button class="med-plus" id="rx-plus" style="background:linear-gradient(135deg,#7c3aed,#2563eb)">+</button>
+            <div class="med-menu" id="rx-menu">
+              <button class="med-menu-btn" id="rx-camera">📷 Camera</button>
+              <button class="med-menu-btn" id="rx-photos">🖼️ Gallery</button>
+              <button class="med-menu-btn" id="rx-files">📁 Files</button>
+            </div>
+          </div>
+          <input type="text" class="med-input" id="rx-text" placeholder="Type prescription or medicine name…">
+          <button class="med-send" id="rx-send" style="background:linear-gradient(135deg,#7c3aed,#2563eb)">➤</button>
+        </div>
+      </div>
+
+      <!-- Hidden file inputs — same as MedChat -->
+      <input type="file" id="rx-inp-camera" accept="image/*" capture="environment" style="display:none">
+      <input type="file" id="rx-inp-photos" accept="image/*" style="display:none">
+      <input type="file" id="rx-inp-files"  accept="image/*,application/pdf" style="display:none">
+
+      <!-- Disclaimer -->
+      <div style="margin-top:16px;background:#fefce8;border:1px solid #fde68a;border-radius:10px;padding:12px 16px;display:flex;gap:10px;align-items:flex-start">
+        <i class="fas fa-exclamation-triangle" style="color:#d97706;margin-top:2px;flex-shrink:0"></i>
+        <p style="font-size:.8rem;color:#92400e;line-height:1.5;margin:0"><strong>Medical Disclaimer:</strong> RxDecoder is for educational purposes only. Always follow your doctor's exact instructions. Do not change or stop any medication without consulting your healthcare provider.</p>
+      </div>
+    </div>
+
+    <div id="p-prescriptions" class="dash-content">
+      <div class="page-hdr">
+        <h1>My Prescriptions</h1>
+        <button class="btn btn-outline btn-sm" id="btn-refresh-myrx"><i class="fas fa-rotate"></i> Refresh</button>
+      </div>
+      <div id="p-rx-summary"></div>
+      <div id="p-rx-list"></div>
+    </div>
+
+    <div id="p-profile" class="dash-content">
+      <div class="page-hdr"><h1>Edit Profile</h1></div>
+      <div class="card" style="max-width:780px">
+        <div class="profile-section">
+          <div class="profile-photo" id="p-profile-photo">P</div>
+          <div><h3>Patient Profile</h3><p style="color:var(--gray)">Keep your info up to date</p></div>
+        </div>
+        <form id="form-pprofile">
+          <div class="form-group"><label>Full Name</label><input type="text" id="pp-name" class="form-control"></div>
+          <div class="form-group"><label>Email</label><input type="email" id="pp-email" class="form-control" readonly style="background:#f8fafc"></div>
+          <div class="form-group"><label>Phone</label><input type="text" id="pp-phone" class="form-control"></div>
+          <div class="form-group"><label>Date of Birth</label><input type="date" id="pp-dob" class="form-control"></div>
+          <div class="form-group"><label>Blood Group</label>
+            <select id="pp-blood" class="form-control">
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Address</label><textarea id="pp-addr" class="form-control" rows="2"></textarea></div>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ══════════════ SOS FULL PAGE ══════════════ -->
+    <div id="p-sos" class="dash-content">
+      <!-- page-hdr for back button injection -->
+      <div class="page-hdr" style="margin-bottom:16px">
+        <h1>Emergency SOS</h1>
+      </div>
+      <!-- Top hero section -->
+      <div style="background:linear-gradient(135deg,#7f1d1d,#ef4444);border-radius:20px;padding:32px 20px;text-align:center;margin-bottom:24px;position:relative;overflow:hidden">
+        <div style="position:absolute;inset:0;background:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2220%22 cy=%2220%22 r=%2215%22 fill=%22rgba(255,255,255,.04)%22/><circle cx=%2280%22 cy=%2270%22 r=%2220%22 fill=%22rgba(255,255,255,.04)%22/></svg>');pointer-events:none"></div>
+        <p style="color:rgba(255,255,255,.8);font-size:.85rem;margin-bottom:20px;letter-spacing:.5px;text-transform:uppercase">Emergency Response System</p>
+        <!-- BIG SOS BUTTON -->
+        <div style="position:relative;display:inline-block;margin-bottom:20px">
+          <div style="position:absolute;inset:-16px;border-radius:50%;background:rgba(255,255,255,.1);animation:sosPulse 1.5s infinite"></div>
+          <div style="position:absolute;inset:-32px;border-radius:50%;background:rgba(255,255,255,.05);animation:sosPulse 1.5s infinite .3s"></div>
+          <button id="sos-main-btn" onclick="activateSOS()" style="position:relative;width:160px;height:160px;border-radius:50%;background:#fff;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 8px 40px rgba(0,0,0,.3);transition:transform .15s">
+            <i class="fas fa-ambulance" style="font-size:2.4rem;color:#ef4444"></i>
+            <span style="font-size:1.6rem;font-weight:900;color:#ef4444;letter-spacing:2px">SOS</span>
+            <span style="font-size:.72rem;color:#64748b;font-weight:600">TAP TO ACTIVATE</span>
+          </button>
+        </div>
+        <p style="color:rgba(255,255,255,.9);font-size:.9rem;margin:0">Tap SOS to alert nearest hospital & dispatch ambulance</p>
+      </div>
+
+      <!-- SOS Active Status Panel (hidden initially) -->
+      <div id="sos-active-panel" style="display:none;margin-bottom:24px">
+        <!-- Calling animation -->
+        <div id="sos-calling-state" style="background:#fef2f2;border:2px solid #fca5a5;border-radius:16px;padding:20px;text-align:center;margin-bottom:16px">
+          <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px">
+            <div style="width:14px;height:14px;background:#ef4444;border-radius:50%;animation:sosPulse .8s infinite"></div>
+            <span style="font-weight:700;color:#dc2626;font-size:1rem">SOS ACTIVATED</span>
+            <div style="width:14px;height:14px;background:#ef4444;border-radius:50%;animation:sosPulse .8s infinite .4s"></div>
+          </div>
+          <div id="sos-status-msg" style="color:#7f1d1d;font-size:.9rem">📍 Detecting your location...</div>
+        </div>
+
+        <!-- Nearest Hospital Card -->
+        <div id="sos-hosp-card" style="display:none;background:#fff;border-radius:16px;border:2px solid #fca5a5;padding:20px;margin-bottom:16px;box-shadow:0 4px 16px rgba(239,68,68,.15)">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+            <div style="width:52px;height:52px;background:#ef4444;color:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0"><i class="fas fa-hospital"></i></div>
+            <div style="flex:1">
+              <div style="font-weight:800;font-size:1rem;color:#1e293b" id="sos-hosp-name"></div>
+              <div style="font-size:.82rem;color:#64748b" id="sos-hosp-addr"></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px">
+            <div style="background:#fef2f2;border-radius:10px;padding:10px;text-align:center">
+              <div style="font-size:.72rem;color:#64748b;margin-bottom:2px">DISTANCE</div>
+              <div style="font-weight:700;color:#ef4444;font-size:.95rem" id="sos-distance">--</div>
+            </div>
+            <div style="background:#fef2f2;border-radius:10px;padding:10px;text-align:center">
+              <div style="font-size:.72rem;color:#64748b;margin-bottom:2px">ETA</div>
+              <div style="font-weight:700;color:#ef4444;font-size:.95rem" id="sos-eta">--</div>
+            </div>
+            <div style="background:#fef2f2;border-radius:10px;padding:10px;text-align:center">
+              <div style="font-size:.72rem;color:#64748b;margin-bottom:2px">STATUS</div>
+              <div style="font-weight:700;color:#ef4444;font-size:.95rem">Active</div>
+            </div>
+          </div>
+          <!-- Live bed availability -->
+          <div id="sos-hosp-beds"></div>
+
+          <!-- ═══ Live Ambulance Tracker ═══ -->
+          <div id="sos-ambulance-tracker" style="display:none;background:#fff;border:1.5px solid #fecaca;border-radius:14px;padding:16px;margin-bottom:14px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+              <div style="width:9px;height:9px;background:#ef4444;border-radius:50%;animation:sosPulse 1s infinite"></div>
+              <span style="font-weight:800;font-size:.8rem;color:#dc2626;letter-spacing:.5px;text-transform:uppercase">Live Ambulance Tracking</span>
+            </div>
+            <!-- Live map visualization (Uber/Ola style) -->
+            <div style="position:relative;height:220px;margin-bottom:12px;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0">
+              <div id="amb-map" style="width:100%;height:100%;background:#e2e8f0"></div>
+              <div id="amb-map-eta-pill" style="position:absolute;top:10px;left:10px;background:#1e293b;color:#fff;font-weight:700;font-size:.78rem;padding:6px 12px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:1000">-- min away</div>
+              <button onclick="recenterAmbulanceMap()" title="Re-center" style="position:absolute;bottom:10px;right:10px;width:36px;height:36px;background:#fff;border:none;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#2563eb;font-size:.95rem;z-index:1000"><i class="fas fa-location-crosshairs"></i></button>
+            </div>
+            <!-- Progress bar -->
+            <div style="background:#f1f5f9;border-radius:10px;height:8px;overflow:hidden;margin-bottom:10px">
+              <div id="amb-progress-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#ef4444,#f59e0b);transition:width 1s linear;border-radius:10px"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:6px">
+              <span id="amb-status-label" style="font-weight:700;color:#dc2626;font-size:.85rem">🚨 Ambulance Dispatched</span>
+              <span id="amb-eta-countdown" style="font-weight:800;color:#1e293b;font-size:.92rem">-- min away</span>
+            </div>
+            <!-- Driver / vehicle info -->
+            <div style="display:flex;align-items:center;gap:12px;background:#f8fafc;border-radius:10px;padding:10px 12px">
+              <div id="amb-driver-initial" style="width:40px;height:40px;flex-shrink:0;background:#1e293b;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700">A</div>
+              <div style="flex:1;min-width:0">
+                <div id="amb-driver-name" style="font-weight:700;font-size:.85rem;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</div>
+                <div id="amb-vehicle-no" style="font-size:.75rem;color:#64748b">--</div>
+              </div>
+              <a id="amb-driver-call" href="tel:102" style="background:#dcfce7;color:#16a34a;width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;text-decoration:none;flex-shrink:0"><i class="fas fa-phone"></i></a>
+            </div>
+          </div>
+
+          <!-- Call done message -->
+          <div id="sos-call-done" style="display:none;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:12px;margin-bottom:14px;text-align:center">
+            <i class="fas fa-check-circle" style="color:#16a34a;margin-right:6px"></i>
+            <strong style="color:#166534">Ambulance call initiated!</strong>
+            <div style="font-size:.82rem;color:#166534;margin-top:4px">Help is on the way. Stay calm and stay on the line.</div>
+          </div>
+          <a id="sos-call-btn" href="tel:102" style="display:flex;align-items:center;justify-content:center;gap:10px;background:#ef4444;color:#fff;padding:16px;border-radius:12px;font-weight:700;font-size:1rem;text-decoration:none;margin-bottom:10px;box-shadow:0 4px 14px rgba(239,68,68,.4)">
+            <i class="fas fa-phone-alt"></i> Call Ambulance Now
+          </a>
+          <button onclick="cancelSOS()" style="width:100%;padding:12px;background:#f1f5f9;border:none;border-radius:10px;font-weight:600;color:#64748b;cursor:pointer;font-size:.9rem">
+            Cancel Emergency
+          </button>
+        </div>
+      </div>
+
+      <!-- Emergency Tips -->
+      <div style="margin-bottom:24px">
+        <h3 style="font-size:1rem;font-weight:700;color:#1e293b;margin-bottom:14px">⚠️ While Waiting for Ambulance</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div style="background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:4px solid #ef4444">
+            <div style="font-size:1.4rem;margin-bottom:6px">🫀</div>
+            <div style="font-weight:700;font-size:.88rem;color:#1e293b;margin-bottom:4px">Cardiac Arrest</div>
+            <div style="font-size:.78rem;color:#64748b;line-height:1.5">Start CPR immediately. 30 chest compressions, 2 rescue breaths. Keep going until help arrives.</div>
+          </div>
+          <div style="background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:4px solid #f59e0b">
+            <div style="font-size:1.4rem;margin-bottom:6px">🩸</div>
+            <div style="font-weight:700;font-size:.88rem;color:#1e293b;margin-bottom:4px">Heavy Bleeding</div>
+            <div style="font-size:.78rem;color:#64748b;line-height:1.5">Apply firm pressure with a clean cloth. Keep pressure constant. Elevate the limb if possible.</div>
+          </div>
+          <div style="background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:4px solid #3b82f6">
+            <div style="font-size:1.4rem;margin-bottom:6px">🧠</div>
+            <div style="font-weight:700;font-size:.88rem;color:#1e293b;margin-bottom:4px">Stroke</div>
+            <div style="font-size:.78rem;color:#64748b;line-height:1.5">FAST: Face drooping, Arm weakness, Speech difficulty, Time to call. Lay them down, keep calm.</div>
+          </div>
+          <div style="background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:4px solid #10b981">
+            <div style="font-size:1.4rem;margin-bottom:6px">🫁</div>
+            <div style="font-weight:700;font-size:.88rem;color:#1e293b;margin-bottom:4px">Choking</div>
+            <div style="font-size:.78rem;color:#64748b;line-height:1.5">Give 5 back blows between shoulder blades. Then 5 abdominal thrusts. Repeat until cleared.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nearest Hospitals List -->
+      <div>
+        <h3 style="font-size:1rem;font-weight:700;color:#1e293b;margin-bottom:14px">🏥 Nearest Hospitals</h3>
+        <div id="sos-hosp-list">
+          <p style="color:#94a3b8;font-size:.88rem;text-align:center;padding:16px">Tap SOS to detect location and find nearest hospitals</p>
+        </div>
+      </div>
+
+      <!-- Emergency Numbers -->
+      <div style="margin-top:24px;background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.06)">
+        <h3 style="font-size:.95rem;font-weight:700;color:#1e293b;margin-bottom:14px">📞 Emergency Helplines</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <a href="tel:102" style="display:flex;align-items:center;gap:10px;background:#fef2f2;border-radius:10px;padding:12px;text-decoration:none">
+            <div style="width:36px;height:36px;background:#ef4444;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;flex-shrink:0"><i class="fas fa-ambulance"></i></div>
+            <div><div style="font-weight:700;color:#dc2626">102</div><div style="font-size:.75rem;color:#64748b">Ambulance</div></div>
+          </a>
+          <a href="tel:112" style="display:flex;align-items:center;gap:10px;background:#eff6ff;border-radius:10px;padding:12px;text-decoration:none">
+            <div style="width:36px;height:36px;background:#2563eb;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;flex-shrink:0"><i class="fas fa-phone"></i></div>
+            <div><div style="font-weight:700;color:#2563eb">112</div><div style="font-size:.75rem;color:#64748b">National Emergency</div></div>
+          </a>
+          <a href="tel:101" style="display:flex;align-items:center;gap:10px;background:#fff7ed;border-radius:10px;padding:12px;text-decoration:none">
+            <div style="width:36px;height:36px;background:#f59e0b;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;flex-shrink:0"><i class="fas fa-fire"></i></div>
+            <div><div style="font-weight:700;color:#d97706">101</div><div style="font-size:.75rem;color:#64748b">Fire Brigade</div></div>
+          </a>
+          <a href="tel:100" style="display:flex;align-items:center;gap:10px;background:#f0fdf4;border-radius:10px;padding:12px;text-decoration:none">
+            <div style="width:36px;height:36px;background:#10b981;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;flex-shrink:0"><i class="fas fa-shield-alt"></i></div>
+            <div><div style="font-weight:700;color:#059669">100</div><div style="font-size:.75rem;color:#64748b">Police</div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ PATIENT BLOOD BANK SEARCH ══════ -->
+    <div id="p-bloodbank" class="dash-content">
+      <!-- Hero -->
+      <div style="background:linear-gradient(135deg,#7f1d1d,#dc2626);border-radius:18px;padding:28px 22px;color:#fff;margin-bottom:24px;text-align:center">
+        <div style="font-size:2.4rem;margin-bottom:8px">🩸</div>
+        <h2 style="margin:0 0 6px;font-size:1.3rem">Blood Bank Directory</h2>
+        <p style="margin:0;opacity:.9;font-size:.88rem">Find verified hospitals with blood availability near you</p>
+      </div>
+
+      <!-- Search filters -->
+      <div class="card" style="margin-bottom:22px;padding:20px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+          <div class="form-group" style="margin:0">
+            <label style="font-size:.85rem">Blood Group Needed</label>
+            <select id="bb-filter-group" class="form-control" style="margin-top:6px">
+              <option value="">All Blood Groups</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option>
+              <option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0">
+            <label style="font-size:.85rem">City</label>
+            <input type="text" id="bb-filter-city" class="form-control" placeholder="e.g. Delhi, Pune…" style="margin-top:6px">
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" style="background:#dc2626;flex:1;min-width:140px" onclick="searchBloodBank()"><i class="fas fa-search"></i> Search</button>
+          <button class="btn btn-outline" style="flex:1;min-width:120px" onclick="clearBBSearch()"><i class="fas fa-undo"></i> Show All</button>
+        </div>
+      </div>
+
+      <!-- Quick blood group chips -->
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px" id="bb-group-chips">
+        <!-- rendered by renderBBChips() -->
+      </div>
+
+      <!-- Results -->
+      <div id="bb-results">
+        <div style="text-align:center;padding:40px;color:var(--gray)"><i class="fas fa-tint" style="font-size:2.5rem;display:block;margin-bottom:12px;opacity:.2"></i>Search above to find blood availability near you</div>
+      </div>
+
+      <!-- Request blood modal trigger -->
+      <div style="margin-top:24px;background:#fff5f5;border:1.5px dashed #fca5a5;border-radius:14px;padding:18px;text-align:center">
+        <div style="font-weight:700;color:#7f1d1d;margin-bottom:6px">Can't find what you need?</div>
+        <p style="font-size:.85rem;color:#64748b;margin:0 0 12px">Post a blood request and nearby hospitals will respond</p>
+        <button class="btn btn-sm" style="background:#dc2626;color:#fff" onclick="openBloodRequestModal()"><i class="fas fa-plus"></i> Post Blood Request</button>
+      </div>
+    </div>
+
+    <!-- Doctor Profile Modal (patient) -->
+    <div id="dr-profile-modal-overlay" class="dr-profile-modal-overlay" onclick="if(event.target===this)closeDrProfileModal()">
+      <div class="dr-profile-modal" id="dr-profile-modal">
+        <!-- Content injected by openDrProfileModal() -->
+      </div>
+    </div>
+
+    <!-- Video Consultation Modal -->
+    <div id="vc-overlay" class="vc-overlay">
+      <div class="vc-modal">
+        <div class="vc-topbar">
+          <div class="vc-topbar-left">
+            <span class="vc-live-dot"></span>
+            <div>
+              <div class="vc-title" id="vc-title">Video Consultation</div>
+              <div class="vc-sub" id="vc-sub">Connecting…</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="vc-timer" id="vc-timer">00:00</span>
+            <button class="vc-ctrl-btn" style="width:36px;height:36px;font-size:.95rem" onclick="closeVideoCall()" title="Close"><i class="fas fa-times"></i></button>
+          </div>
+        </div>
+        <div class="vc-stage">
+          <span class="vc-badge"><i class="fas fa-lock"></i> Encrypted call</span>
+          <div class="vc-remote-placeholder" id="vc-remote-placeholder">
+            <div class="vc-remote-avatar connecting" id="vc-remote-avatar">DR</div>
+            <div class="vc-remote-status" id="vc-remote-status">Ringing…</div>
+          </div>
+          <div class="vc-local-wrap">
+            <video id="vc-local-video" autoplay playsinline muted></video>
+            <div class="vc-local-off hidden" id="vc-local-off"><i class="fas fa-video-slash"></i></div>
+            <div class="vc-local-label">You</div>
+          </div>
+        </div>
+        <div class="vc-note">This is a simulated video consultation preview. Your camera is only visible to you.</div>
+        <div class="vc-controls">
+          <button class="vc-ctrl-btn" id="vc-mic-btn" onclick="vcToggleMic()" title="Mute/Unmute"><i class="fas fa-microphone"></i></button>
+          <button class="vc-ctrl-btn" id="vc-cam-btn" onclick="vcToggleCam()" title="Camera on/off"><i class="fas fa-video"></i></button>
+          <button class="vc-ctrl-btn end" onclick="closeVideoCall()" title="End call"><i class="fas fa-phone-slash"></i></button>
+          <button class="vc-ctrl-btn" id="vc-chat-btn" onclick="switchTab(_vcState.portal,_vcState.portal==='patient'?'p-queries':'h-queries'); closeVideoCall();" title="Switch to chat"><i class="fas fa-comment-dots"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blood Request Modal (patient) -->
+    <div id="blood-req-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:9999;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)">
+      <div style="background:#fff;border-radius:20px;width:100%;max-width:460px;box-shadow:0 24px 60px rgba(0,0,0,.18);overflow:hidden;animation:modalPop .25s ease">
+        <div style="background:linear-gradient(135deg,#7f1d1d,#dc2626);padding:20px 24px;color:#fff;position:relative">
+          <h3 style="margin:0;font-size:1.05rem">Post a Blood Request</h3>
+          <p style="margin:4px 0 0;font-size:.82rem;opacity:.85">Hospitals with matching stock will be notified</p>
+          <button onclick="closeBloodRequestModal()" style="position:absolute;top:14px;right:16px;background:rgba(255,255,255,.2);border:none;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center"><i class="fas fa-times"></i></button>
+        </div>
+        <div style="padding:22px">
+          <div class="form-group"><label>Blood Group Required <span style="color:var(--danger)">*</span></label>
+            <select id="breq-group" class="form-control">
+              <option value="">Select blood group</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Units Needed</label><input type="number" id="breq-units" class="form-control" placeholder="e.g. 2" min="1" max="20"></div>
+          <div class="form-group"><label>City <span style="color:var(--danger)">*</span></label><input type="text" id="breq-city" class="form-control" placeholder="e.g. Delhi"></div>
+          <div class="form-group"><label>Hospital / Purpose</label><input type="text" id="breq-purpose" class="form-control" placeholder="e.g. Surgery at AIIMS, Accident victim"></div>
+          <div class="form-group"><label>Contact Number <span style="color:var(--danger)">*</span></label><input type="tel" id="breq-phone" class="form-control" placeholder="Your mobile number"></div>
+          <div style="display:flex;gap:12px;margin-top:6px">
+            <button class="btn btn-primary" style="flex:1;background:#dc2626" onclick="submitBloodRequest()"><i class="fas fa-paper-plane"></i> Submit Request</button>
+            <button class="btn btn-outline" style="flex:1" onclick="closeBloodRequestModal()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <nav class="bottom-nav">
+    <ul class="bnav-list">
+      <li><button class="bnav-item active" data-tab="p-hospitals" data-portal="patient"><i class="fas fa-hospital bnav-icon"></i><span class="bnav-text">Hospitals</span></button></li>
+      <li><button class="bnav-item" data-tab="p-booking" data-portal="patient"><i class="fas fa-calendar-plus bnav-icon"></i><span class="bnav-text">Book</span></button></li>
+      <li>
+        <button class="bnav-item" data-tab="p-sos" data-portal="patient" style="color:#ef4444">
+          <i class="fas fa-ambulance bnav-icon" style="animation:sosPulse 2s infinite"></i>
+          <span class="bnav-text" style="font-weight:700">SOS</span>
+        </button>
+      </li>
+      <li><button class="bnav-item" data-tab="p-queries" data-portal="patient"><i class="fas fa-comments bnav-icon"></i><span class="bnav-text">Queries</span></button></li>
+      <li><button class="bnav-item" data-tab="p-medicine" data-portal="patient"><i class="fas fa-pills bnav-icon"></i><span class="bnav-text">Medicine</span></button></li>
+      <li><button class="bnav-item" data-tab="p-prescriptions" data-portal="patient"><i class="fas fa-prescription bnav-icon"></i><span class="bnav-text">Prescriptions</span></button></li>
+      <li><button class="bnav-item" data-tab="p-rxdecoder" data-portal="patient"><i class="fas fa-file-medical bnav-icon"></i><span class="bnav-text">Rx Decoder</span></button></li>
+      <li><button class="bnav-item" data-tab="p-profile" data-portal="patient"><i class="fas fa-user-edit bnav-icon"></i><span class="bnav-text">Profile</span></button></li>
+    </ul>
+  </nav>
+
+<!-- SOS Modal removed - replaced with full page -->
+
+</section>
+
+<!-- DOCTOR DASHBOARD -->
+<section id="page-doctor" class="hidden">
+
+  <!-- Patient Medical Report Modal (doctor portal) -->
+  <div id="patient-report-modal-overlay" class="dr-profile-modal-overlay" onclick="if(event.target===this)closePatientReportModal()">
+    <div class="dr-profile-modal" id="patient-report-modal" style="max-width:520px">
+      <!-- Content injected by openPatientReportModal() -->
+    </div>
+  </div>
+
+  <!-- Specialist Referral Summary Modal (doctor portal) -->
+  <div id="referral-summary-modal-overlay" class="dr-profile-modal-overlay" onclick="if(event.target===this)closeReferralSummaryModal()">
+    <div class="dr-profile-modal" id="referral-summary-modal" style="max-width:520px">
+      <!-- Content injected by openReferralSummaryModal() -->
+    </div>
+  </div>
+
+  <!-- Patient Barrier & Assistance Modal (doctor portal) -->
+  <div id="referral-barrier-modal-overlay" class="dr-profile-modal-overlay" onclick="if(event.target===this)closeBarrierModal()">
+    <div class="dr-profile-modal" id="referral-barrier-modal" style="max-width:560px"></div>
+  </div>
+
+  <!-- Referral Journey Modal (doctor portal) -->
+  <div id="referral-journey-modal-overlay" class="dr-profile-modal-overlay" onclick="if(event.target===this)closeReferralJourney()">
+    <div class="dr-profile-modal" id="referral-journey-modal" style="max-width:520px"></div>
+  </div>
+
+  <!-- Referral Passport Modal (doctor portal) -->
+  <div id="referral-passport-modal-overlay" class="dr-profile-modal-overlay" onclick="if(event.target===this)closeReferralPassport()">
+    <div class="dr-profile-modal" id="referral-passport-modal" style="max-width:600px"></div>
+  </div>
+
+  <!-- Notifications panel (doctor portal) -->
+  <div id="doc-notif-modal-overlay" class="dr-profile-modal-overlay" onclick="if(event.target===this)closeNotifPanel()">
+    <div class="dr-profile-modal" id="doc-notif-modal" style="max-width:460px"></div>
+  </div>
+  <!-- Decline / Reschedule appointment (doctor portal) -->
+  <div id="appt-action-modal-overlay" class="dr-profile-modal-overlay" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="dr-profile-modal" id="appt-action-modal" style="max-width:480px"></div>
+  </div>
+
+  <div class="dash-wrap container">
+    <div class="page-hdr">
+      <div>
+        <h1 id="doc-greet-name">Good Morning 👋</h1>
+        <p style="color:var(--gray);margin-top:4px"><span id="doc-greet-spec">-</span> • <span id="doc-greet-hosp">-</span></p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <button class="notif-bell" id="doc-notif-btn" title="Notifications" aria-label="Notifications"><i class="fas fa-bell"></i><span class="notif-badge" id="doc-notif-badge" style="display:none">0</span></button>
+        <span class="avail-badge" id="doc-avail-badge"><i class="fas fa-circle" style="font-size:.6rem"></i> Available for Consultation</span>
+        <button class="btn btn-outline btn-sm" id="btn-doctor-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD TAB: overview + today's appointments + requests -->
+    <div class="dash-content active" id="doc-dashboard">
+      <div class="doc-ov-grid">
+        <div class="doc-ov-card">
+          <div class="doc-ov-icon"><i class="fas fa-calendar-day"></i></div>
+          <div><div class="doc-ov-num" id="doc-ov-today">0</div><div class="doc-ov-label">Today's Appointments</div></div>
+        </div>
+        <div class="doc-ov-card pending">
+          <div class="doc-ov-icon"><i class="fas fa-hourglass-half"></i></div>
+          <div><div class="doc-ov-num" id="doc-ov-pending">0</div><div class="doc-ov-label">Pending Requests</div></div>
+        </div>
+        <div class="doc-ov-card completed">
+          <div class="doc-ov-icon"><i class="fas fa-check-circle"></i></div>
+          <div><div class="doc-ov-num" id="doc-ov-completed">0</div><div class="doc-ov-label">Completed Consultations</div></div>
+        </div>
+        <div class="doc-ov-card upcoming">
+          <div class="doc-ov-icon"><i class="fas fa-clock"></i></div>
+          <div><div class="doc-ov-num" id="doc-ov-upcoming">0</div><div class="doc-ov-label">Upcoming</div></div>
+        </div>
+      </div>
+
+      <!-- Today's Appointments -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+          <h3 style="display:flex;align-items:center;gap:10px"><i class="fas fa-calendar-check" style="color:var(--primary)"></i> Today's Appointments</h3>
+          <button class="btn btn-outline btn-sm" id="btn-refresh-doc-appts"><i class="fas fa-rotate"></i> Refresh</button>
+        </div>
+        <div class="emergency-banner" id="doc-emergency-banner"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="prio-filter-chips">
+          <button class="prio-filter-chip active" data-prio="all">All</button>
+          <button class="prio-filter-chip" data-prio="emergency">🚨 Emergency</button>
+          <button class="prio-filter-chip" data-prio="high">🔴 High Priority</button>
+          <button class="prio-filter-chip" data-prio="normal">🟡 Normal</button>
+          <button class="prio-filter-chip" data-prio="followup">🟢 Follow-up</button>
+        </div>
+        <p style="color:var(--gray);font-size:.78rem;margin:-6px 0 12px">Patients are auto-sorted so the most urgent case always appears first.</p>
+        <div class="doc-appt-list" id="doc-today-list"><p style="color:var(--gray)">Loading...</p></div>
+      </div>
+
+      <!-- Consultation Requests -->
+      <div class="card">
+        <h3 style="margin-bottom:16px;display:flex;align-items:center;gap:10px"><i class="fas fa-bell" style="color:var(--primary)"></i> Consultation Requests</h3>
+        <div id="doc-requests-list"><p style="color:var(--gray)">Loading...</p></div>
+      </div>
+
+      <!-- Follow-up Due (auto-tracked from Follow-up Automation set per patient) -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+          <h3 style="display:flex;align-items:center;gap:10px"><i class="fas fa-calendar-check" style="color:var(--primary)"></i> Follow-up Due</h3>
+          <span class="status pending" id="followup-due-count-badge" style="display:none"></span>
+        </div>
+        <div id="followup-due-list"><p style="color:var(--gray)">Loading...</p></div>
+      </div>
+
+    </div>
+
+    <div class="dash-content" id="doc-patient-detail" style="display:none">
+      <div class="pd-wrap" id="pd-root"></div>
+    </div>
+
+    <!-- REFERRALS TAB: Referral Command Center (bottom nav, between Today's Appointments and Profile) -->
+    <div class="dash-content" id="doc-referrals">
+      <!-- REFERRAL COMMAND CENTER (own page, opened from bottom nav) -->
+      <div class="card ref-hub" id="ref-hub" style="margin-top:0">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+          <div>
+            <h3 style="display:flex;align-items:center;gap:10px"><i class="fas fa-share-nodes" style="color:var(--primary)"></i> Referral Command Center</h3>
+            <p style="color:var(--gray);font-size:.8rem;margin-top:3px">Created → Sent → Received → Accepted → Appointment → Consultation → Follow-up. Every stage has an SLA; when a referral stalls, the responsible staff member is alerted automatically (and escalated if it stays stuck).</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="renderReferralsList()"><i class="fas fa-rotate"></i> Refresh</button>
+        </div>
+        <div id="ref-alerts"></div>
+        <div id="ref-kpis" class="ref-kpis"></div>
+        <div id="ref-chips" class="ref-chips"></div>
+        <div id="doc-referrals-list"><p style="color:var(--gray)">Loading...</p></div>
+      </div>
+    </div>
+
+    <!-- PROFILE TAB: single dedicated page with the doctor's full, verified details -->
+    <div class="dash-content" id="doc-profile" style="display:none">
+      <div class="card">
+        <div class="doc-profile-card">
+          <div class="doc-profile-photo" id="doc-photo"><i class="fas fa-user-md"></i></div>
+          <div class="doc-profile-info" style="flex:1;min-width:220px">
+            <h2 id="doc-name">-</h2>
+            <p id="doc-spec" style="color:var(--gray);font-weight:600"></p>
+            <p id="doc-qual" style="color:var(--gray);font-size:.9rem"></p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              <span class="status verified"><i class="fas fa-id-badge"></i> Doctor ID: <span id="doc-login-id"></span></span>
+              <span class="verified-badge"><i class="fas fa-check-circle"></i> Verified on VeraCare</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin:22px 0 8px;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--gray)"><i class="fas fa-hospital" style="color:var(--primary);margin-right:5px"></i>Hospital (Verified)</div>
+        <div class="doc-detail-grid">
+          <div class="info-row"><i class="fas fa-hospital"></i><span id="doc-hosp-name">-</span></div>
+          <div class="info-row"><i class="fas fa-id-card"></i><span>Hospital License/Reg No: <span id="doc-hosp-license">-</span></span></div>
+          <div class="info-row"><i class="fas fa-location-dot"></i><span id="doc-hosp-addr">-</span></div>
+          <div class="info-row"><i class="fas fa-phone"></i><span id="doc-hosp-phone">-</span></div>
+          <div class="info-row"><i class="fas fa-clock"></i><span id="doc-hosp-hours">-</span></div>
+          <div class="info-row"><i class="fas fa-stethoscope"></i><span id="doc-hosp-spec">-</span></div>
+        </div>
+
+        <div style="margin:22px 0 8px;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--gray)"><i class="fas fa-user-md" style="color:var(--primary);margin-right:5px"></i>Doctor Details</div>
+        <div class="doc-detail-grid">
+          <div class="info-row"><i class="fas fa-phone-alt"></i><span id="doc-phone">-</span></div>
+          <div class="info-row"><i class="fas fa-envelope"></i><span id="doc-email">-</span></div>
+          <div class="info-row"><i class="fas fa-briefcase"></i><span id="doc-exp">-</span></div>
+          <div class="info-row"><i class="fas fa-calendar-alt"></i><span id="doc-days">-</span></div>
+          <div class="info-row"><i class="fas fa-clock"></i><span id="doc-time">-</span></div>
+          <div class="info-row"><i class="fas fa-rupee-sign"></i><span id="doc-fee">-</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom navigation (doctor portal) -->
+  <nav class="bottom-nav">
+    <ul class="bnav-list">
+      <li><button class="bnav-item active" data-tab="doc-dashboard" data-portal="doctor"><i class="fas fa-calendar-check bnav-icon"></i><span class="bnav-text">Today's Appointments</span></button></li>
+      <li><button class="bnav-item" data-tab="doc-referrals" data-portal="doctor" style="position:relative"><i class="fas fa-share-nodes bnav-icon"></i><span class="bnav-text">Referrals</span><span class="dvt-badge" id="ref-tab-badge"></span></button></li>
+      <li><button class="bnav-item" data-tab="doc-profile" data-portal="doctor"><i class="fas fa-user-md bnav-icon"></i><span class="bnav-text">Profile</span></button></li>
+    </ul>
+  </nav>
+</section>
+
+</main>
+
+<!-- HOSPITAL APPOINTMENTS: assign / reject / reschedule -->
+<div id="ha-modal-overlay" class="dr-profile-modal-overlay" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="dr-profile-modal" id="ha-modal" style="max-width:500px"></div>
+</div>
+
+<!-- E-PRESCRIPTION PREVIEW (body-level so print works from any portal) -->
+<div id="rx-preview-modal-overlay" class="dr-profile-modal-overlay" onclick="if(event.target===this)closeRxPreview()">
+  <div class="dr-profile-modal" id="rx-preview-modal" style="max-width:660px"></div>
+</div>
+
+<!-- MAP MODAL -->
+<div id="map-modal" style="display:none;position:fixed;inset:0;z-index:99990;background:rgba(15,23,42,0.6);backdrop-filter:blur(4px);align-items:stretch;justify-content:center">
+  <div id="map-modal-sheet" style="background:#fff;width:100%;height:100%;max-width:none;border-radius:0;overflow:hidden;display:flex;flex-direction:column;animation:slideUp .3s ease">
+    <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #e2e8f0;position:relative;z-index:2;background:#fff">
+      <button id="map-back-btn" style="background:#f1f5f9;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#1e293b;transition:background .2s"><i class="fas fa-arrow-left"></i></button>
+      <div style="flex:1;min-width:0">
+        <div id="map-modal-name" style="font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+        <div id="map-modal-addr" style="font-size:.78rem;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
+        <a id="map-modal-directions" href="#" target="_blank" rel="noopener" style="background:#16a34a;color:#fff;border:none;padding:7px 13px;border-radius:8px;font-size:.82rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><i class="fas fa-directions"></i> View Directions</a>
+        <a id="map-modal-link" href="#" target="_blank" rel="noopener" style="background:#2563eb;color:#fff;border:none;padding:7px 13px;border-radius:8px;font-size:.82rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><i class="fas fa-external-link-alt"></i> Open Maps</a>
+      </div>
+    </div>
+    <div style="position:relative;width:100%;flex:1;min-height:0">
+      <iframe id="map-modal-iframe" src="" style="width:100%;height:100%;border:none" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</div>
+
+<footer id="main-footer" class="hidden">
+  <div class="container">
+    <div class="logo" style="color:#fff;justify-content:center;margin-bottom:14px"><i class="fas fa-hospital"></i> VeraCare</div>
+    <p>Hospital & Patient Portal</p>
+    <p style="margin-top:8px;color:#94a3b8;font-size:.85rem">© 2024 VeraCare. All rights reserved.</p>
+  </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+
+<!-- ══════════════════ PAYMENT GATEWAY MODAL ══════════════════ -->
+<div id="pay-gateway-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(6px);z-index:99999;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#fff;border-radius:20px;width:100%;max-width:420px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.25);animation:modalPop .25s ease">
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#0b3b5c,#1a6ea8);padding:20px 24px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="color:#fff;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:8px"><i class="fas fa-shield-alt" style="font-size:.9rem"></i> VeraCare Payments</div>
+        <div style="color:rgba(255,255,255,.7);font-size:.78rem;margin-top:2px">Secure · Encrypted · Instant</div>
+      </div>
+      <button onclick="closePayGateway()" style="background:rgba(255,255,255,.15);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center">&times;</button>
+    </div>
+
+    <!-- Amount Banner -->
+    <div style="background:#f0f9ff;border-bottom:1px solid #bae6fd;padding:14px 24px;display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:.85rem;color:#475569">Order Amount</div>
+      <div style="font-size:1.5rem;font-weight:800;color:#0b3b5c" id="pgw-amount">₹349.00</div>
+    </div>
+
+    <!-- Card Form -->
+    <div id="pgw-method-card" style="padding:20px 24px">
+      <div style="font-size:.82rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px">💳 Card Details</div>
+      <div style="margin-bottom:12px">
+        <label style="font-size:.82rem;font-weight:600;color:#374151;display:block;margin-bottom:5px">Card Number</label>
+        <div style="position:relative">
+          <input id="pgw-card-num" type="text" maxlength="19" placeholder="1234 5678 9012 3456" style="width:100%;padding:12px 44px 12px 14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:.95rem;outline:none;transition:border-color .2s" onfocus="this.style.borderColor='#0b3b5c'" onblur="this.style.borderColor='#d1d5db'">
+          <i class="fas fa-credit-card" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#94a3b8"></i>
+        </div>
+      </div>
+      <div style="margin-bottom:12px">
+        <label style="font-size:.82rem;font-weight:600;color:#374151;display:block;margin-bottom:5px">Cardholder Name</label>
+        <input id="pgw-card-name" type="text" placeholder="As on card" style="width:100%;padding:12px 14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:.95rem;outline:none" onfocus="this.style.borderColor='#0b3b5c'" onblur="this.style.borderColor='#d1d5db'">
+      </div>
+      <div style="display:flex;gap:12px;margin-bottom:6px">
+        <div style="flex:1">
+          <label style="font-size:.82rem;font-weight:600;color:#374151;display:block;margin-bottom:5px">Expiry</label>
+          <input id="pgw-card-exp" type="text" maxlength="5" placeholder="MM/YY" style="width:100%;padding:12px 14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:.95rem;outline:none" onfocus="this.style.borderColor='#0b3b5c'" onblur="this.style.borderColor='#d1d5db'">
+        </div>
+        <div style="flex:1">
+          <label style="font-size:.82rem;font-weight:600;color:#374151;display:block;margin-bottom:5px">CVV</label>
+          <input id="pgw-card-cvv" type="password" maxlength="4" placeholder="•••" style="width:100%;padding:12px 14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:.95rem;outline:none" onfocus="this.style.borderColor='#0b3b5c'" onblur="this.style.borderColor='#d1d5db'">
+        </div>
+      </div>
+    </div>
+
+    <!-- UPI Form -->
+    <div id="pgw-method-upi" style="padding:20px 24px;display:none">
+      <div style="font-size:.82rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px">📱 UPI Payment</div>
+      <!-- Quick UPI apps -->
+      <div id="pgw-upi-apps" style="display:flex;gap:10px;margin-bottom:16px">
+        <div class="pgw-upi-app" data-suffix="@okaxis" style="flex:1;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;font-size:.75rem;color:#374151;transition:all .15s">
+          <div style="font-size:1.3rem">📲</div>GPay
+        </div>
+        <div class="pgw-upi-app" data-suffix="@ybl" style="flex:1;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;font-size:.75rem;color:#374151;transition:all .15s">
+          <div style="font-size:1.3rem">💜</div>PhonePe
+        </div>
+        <div class="pgw-upi-app" data-suffix="@paytm" style="flex:1;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;font-size:.75rem;color:#374151;transition:all .15s">
+          <div style="font-size:1.3rem">🔵</div>Paytm
+        </div>
+        <div class="pgw-upi-app" data-suffix="@upi" style="flex:1;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;font-size:.75rem;color:#374151;transition:all .15s">
+          <div style="font-size:1.3rem">🏦</div>BHIM
+        </div>
+      </div>
+      <label style="font-size:.82rem;font-weight:600;color:#374151;display:block;margin-bottom:5px">Or enter UPI ID</label>
+      <div style="position:relative">
+        <input id="pgw-upi-id" type="text" placeholder="yourname@upi" style="width:100%;padding:12px 44px 12px 14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:.95rem;outline:none" onfocus="this.style.borderColor='#0b3b5c'" onblur="this.style.borderColor='#d1d5db'">
+        <i class="fas fa-at" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#94a3b8"></i>
+      </div>
+    </div>
+
+    <!-- Error + Pay Button -->
+    <div style="padding:0 24px 22px">
+      <div id="pgw-error" style="display:none;background:#fef2f2;border:1px solid #fca5a5;color:#dc2626;border-radius:8px;padding:10px 14px;font-size:.83rem;margin-bottom:12px"></div>
+      <button id="pgw-pay-btn" onclick="submitPayment()" style="width:100%;background:linear-gradient(135deg,#0b3b5c,#1a6ea8);color:#fff;border:none;border-radius:12px;padding:15px;font-size:1rem;font-weight:700;cursor:pointer;transition:opacity .2s;display:flex;align-items:center;justify-content:center;gap:8px">
+        <i class="fas fa-lock" style="font-size:.85rem"></i> Pay ₹349
+      </button>
+      <div style="text-align:center;margin-top:10px;font-size:.74rem;color:#94a3b8;display:flex;align-items:center;justify-content:center;gap=5px">
+        <i class="fas fa-shield-alt" style="margin-right:4px"></i> 256-bit SSL encrypted · PCI-DSS compliant
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="recaptcha-container"></div>
+
+<!-- ══════ API KEY CONFIG ══════
+     Set your Anthropic API key here before the closing body tag.
+     Get one at: https://console.anthropic.com/
+     IMPORTANT: Never commit a real key to a public repo.
+-->
+<!-- API key removed. RxDecoder now calls the secure /api/rx-decoder endpoint. -->
+
+<script src="js/rx-decoder.js"></script>
+
+<!-- ══════ IMAGE LIGHTBOX MODAL ══════ -->
+<div id="rx-lightbox" onclick="document.getElementById('rx-lightbox').style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:999999;align-items:center;justify-content:center;padding:20px;cursor:zoom-out;backdrop-filter:blur(4px)">
+  <div style="position:relative;max-width:92vw;max-height:92vh;animation:lbPop .22s ease">
+    <img id="rx-lightbox-img" src="" alt="Prescription" style="max-width:100%;max-height:88vh;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.6);display:block">
+    <button onclick="document.getElementById('rx-lightbox').style.display='none'" style="position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;background:#fff;border:none;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;color:#1e293b">✕</button>
+    <div style="text-align:center;color:rgba(255,255,255,.6);font-size:.75rem;margin-top:10px">📋 Dr. Monmita Debnath Prescription · Tap anywhere to close</div>
+  </div>
+</div>
+
+
+<script src="js/rx-lightbox.js"></script>
+
+<!-- ══════ BLOOD BANK MODULE ══════ -->
+<script src="js/blood-bank.js"></script>
+</body>
+</html>
