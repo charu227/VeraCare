@@ -85,4 +85,4 @@ Developed as an innovative healthcare technology project.
 
 ---
 
-⭐ If you find this project interesting, consider giving it a star!
+ If you find this project interesting, consider giving it a star!
